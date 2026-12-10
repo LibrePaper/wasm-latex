@@ -26,15 +26,18 @@ int setMainEntry(const char *entry) {
 }
 
 int compileLaTeX(void) {
+    /* -synctex=1: writes <job>.synctex(.gz) beside the PDF; luatex-worker.js returns
+     * it on the compile reply, as xetex-entry.c / pdftex-worker.js do. */
     char *argv[] = {
         PROG,
         "-interaction=nonstopmode",
         "-recorder",
+        "-synctex=1",
         "--fmt=luatex",
         main_entry,
         NULL
     };
-    return main(5, argv);
+    return main(6, argv);
 }
 
 int compileFormat(void) {

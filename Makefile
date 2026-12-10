@@ -4,10 +4,12 @@
 #   make test        every check that runs without Docker or network
 #   make sha256      rebuild the SHA-256 wasm module and embed it in kpse-resolve.cjs (needs Rust)
 #   make fontlist    generate xetexfontlist.txt with otfinfo  -> $(DIST)/xetexfontlist.txt
+#   make luanames    generate luaotfload-names.lua, the LuaTeX font database (needs the
+#                    luatex-wasm image)                        -> $(DIST)/luaotfload-names.lua
 #   make bundles     pack the vendored texmf tree, plus the
 #                    font list, into per-package bundles       -> wasm-build/dist/bundles
-#   make format      dump the pdfTeX and XeTeX formats from
-#                    the tree                                  -> wasm-build/dist/{pdftex,xetex}.fmt
+#   make format      dump the pdfTeX, XeTeX and LuaTeX formats from
+#                    the tree                                  -> wasm-build/dist/{pdftex,xetex,luatex}.fmt
 #   make inventory   what the linker put in every engine    -> receipts/LINK-INVENTORY.*.json
 #   make source      the corresponding-source archive        -> dist-source/
 #   make publish-source TAG=engines-2026.1
@@ -34,14 +36,14 @@ BUNDLES     ?= $(DIST)/bundles
 STAGED      ?= staged
 SOURCE_OUT  ?= dist-source
 IMAGE       ?= librepaper-pdftex-wasm
-FAMILIES    ?= pdftex bibtex bibtex8 biber makeindex xetex dvipdfm
+FAMILIES    ?= pdftex bibtex bibtex8 biber makeindex xetex luatex dvipdfm
 MIRROR      ?= mirror
 TEXMF_ARGS   = --texmf $(TEXMF_DIST) --texmf $(TEXMF_VAR)
 TEXLIVE_REF  = $(shell cat wasm-build/texlive-source-2026.ref)
 DOCKER_RUN   = docker run --rm --platform linux/amd64 -v $(abspath $(DIST)):/dist
 DOCKER_BUILD = docker buildx build --platform linux/amd64 --load
 
-.PHONY: help vendor sha256 test fontlist bundles format inventory source publish-source stage check release release-tagged clean-staged mirror engines rebuild
+.PHONY: help vendor sha256 test fontlist luanames bundles format inventory source publish-source stage check release release-tagged clean-staged mirror engines rebuild
 
 BIBER_IMAGE ?= librepaper-biber-wasm-experimental
 BIBER_OUT ?= $(DIST)
@@ -76,6 +78,7 @@ test:  ## Unit tests, pin check, and the resolver test
 	node tools/build-mirror.test.mjs
 	node tools/latexml-release.test.mjs
 	node tools/link-inventory-latexml.test.mjs
+	node tools/link-inventory-relative.test.mjs
 	node wasm-build/latexml-worker.test.cjs
 	node wasm-build/retain.test.cjs
 	node wasm-build/write-latexml-receipt.test.mjs
@@ -88,19 +91,24 @@ sha256:  ## Rebuild the SHA-256 wasm module and embed it in wasm-build/kpse-reso
 fontlist:  ## Generate xetexfontlist.txt (otfinfo over every OpenType/TrueType font)
 	node tools/xetex-fontlist.mjs $(TEXMF_ARGS) --out $(DIST)/xetexfontlist.txt
 
-bundles: fontlist  ## Pack the texmf tree, plus the font list, into per-package bundles, with a receipt
+luanames:  ## Generate luaotfload-names.lua, the LuaTeX font-names database (needs the luatex-wasm image)
+	node tools/luaotfload-names.mjs --texmf $(TEXMF_DIST) --out $(DIST)/luaotfload-names.lua
+
+bundles: fontlist luanames  ## Pack the texmf tree, plus the font list, into per-package bundles, with a receipt
 	node tools/build-bundles.mjs $(TEXMF_ARGS) --out $(BUNDLES) \
 	  --evidence receipts/BUNDLE-RECEIPT.texlive-2026.json \
-	  --extra tex/xetex/fontlist/xetexfontlist.txt=$(DIST)/xetexfontlist.txt
+	  --extra tex/xetex/fontlist/xetexfontlist.txt=$(DIST)/xetexfontlist.txt \
+	  --extra tex/luatex/luaotfload-names/luaotfload-names.lua=$(DIST)/luaotfload-names.lua
 	node tools/prune-bundles.mjs --dir $(BUNDLES)
 
-format:  ## Dump the pdfTeX and XeTeX formats, smoke them, and check the bundle path resolves the same pdfTeX inputs
+format:  ## Dump the pdfTeX, XeTeX and LuaTeX formats, smoke them, and check the bundle path resolves the same pdfTeX inputs
 	node tools/build-format.mjs $(TEXMF_ARGS) --out $(DIST)/pdftex.fmt \
 	  --evidence receipts/FORMAT-RECEIPT.pdftex-2026.json --smoke
 	node tools/build-format.mjs $(TEXMF_ARGS) --bundles $(BUNDLES) --out /dev/null \
 	  --expect-inputs receipts/FORMAT-RECEIPT.pdftex-2026.json --smoke
 	node tools/build-format.mjs $(TEXMF_ARGS) --engine xetex --out $(DIST)/xetex.fmt \
 	  --evidence receipts/FORMAT-RECEIPT.xetex-2026.json --smoke-both
+	node tools/build-format.mjs $(TEXMF_ARGS) --engine luatex --luaotfload-names $(DIST)/luaotfload-names.lua --out $(DIST)/luatex.fmt --evidence receipts/FORMAT-RECEIPT.luatex-2026.json --smoke-both
 
 inventory:  ## Link inventories for every built family
 	@for f in $(FAMILIES); do \
@@ -114,6 +122,7 @@ engines:  ## Build every engine into $(DIST) with Docker (about two hours cold)
 	  $(DOCKER_BUILD) --build-arg TEXLIVE_REF=$(TEXLIVE_REF) -f wasm-build/Dockerfile.$$e -t librepaper-$$e-wasm wasm-build/ && \
 	  $(DOCKER_RUN) librepaper-$$e-wasm || exit 1; done
 	TEXLIVE_YEAR=2026 bash wasm-build/build-xetex-fromsource.sh $(DIST)
+	TEXLIVE_YEAR=2026 bash wasm-build/build-luatex-fromsource.sh $(DIST)
 	bash wasm-build/build-icu-data.sh
 	$(DOCKER_BUILD) -f wasm-build/Dockerfile.latexml -t librepaper-latexml-wasm .
 	$(DOCKER_RUN) -e LATEXML_DIST_DIR=/dist librepaper-latexml-wasm

@@ -1,0 +1,25 @@
+% kpathsea config for generating luaotfload-names.lua (tools/luaotfload-names.mjs).
+% Points at the texmf-dist tree mounted at /texlive/texmf-dist; no OSFONTDIR, so no system fonts.
+TEXMFROOT = /texlive
+TEXMFDIST = /texlive/texmf-dist
+TEXMF = {$TEXMFDIST}
+TEXMFDBS = {$TEXMFDIST}
+TEXMFVAR = /work/var
+TEXMFSYSVAR = /work/var
+TEXMFCACHE = /work/var
+TEXMFCONFIG = /work/var
+TEXMFSYSCONFIG = /work/var
+TEXMFHOME = /work/home
+TEXMFLOCAL = /work/home
+TEXMFDOTDIR = .
+TEXINPUTS = .;$TEXMF/tex/{lualatex,latex,luatex,generic,}//
+LUAINPUTS = .;$TEXMF/scripts/{luaotfload,lua,}//;$TEXMF/tex/{lualatex,latex,luatex,generic,}//
+CLUAINPUTS = .
+OPENTYPEFONTS = .;$TEXMF/fonts/opentype//
+TTFONTS = .;$TEXMF/fonts/truetype//
+T1FONTS = .;$TEXMF/fonts/type1//
+AFMFONTS = .;$TEXMF/fonts/afm//
+TFMFONTS = .;$TEXMF/fonts/tfm//
+ENCFONTS = .;$TEXMF/fonts/enc//
+TEXFONTMAPS = .;$TEXMF/fonts/map//
+TEXMFCNF = /work

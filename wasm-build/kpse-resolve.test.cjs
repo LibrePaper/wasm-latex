@@ -129,6 +129,18 @@ test("resolveName finds bare type1 name by appending .pfb", () => {
     assert.ok(hit.path.endsWith("/cmr10.pfb"), hit.path);
 });
 
+test("resolveName finds a bare Lua module by appending .lua (format 51)", () => {
+    const idx = makeIndex({
+        "tex/latex/base/ltluatex.lua": "core",
+        "tex/latex/base/ltluatex.tex": "core",
+    });
+    // LuaTeX's kpse searcher requests require("ltluatex") as format 51
+    // "ltluatex"; only the .lua file may answer it, never the .tex one.
+    const hit = resolveName(51, "ltluatex", idx);
+    assert.ok(hit, "expected a hit");
+    assert.strictEqual(hit.path, "tex/latex/base/ltluatex.lua");
+});
+
 test("resolveName strips extensions to widen the search too", () => {
     const idx = makeIndex({
         "tex/latex/foo/foo.sty": "tex/latex/foo",

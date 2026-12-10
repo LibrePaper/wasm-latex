@@ -1,7 +1,7 @@
 # Licensing and release compliance
 
 No legal advice. What this repository may distribute:
-- What it builds: pdfTeX, BibTeX, BibTeX8, makeindex, XeTeX, dvipdfm (LuaHBTeX is not built)
+- What it builds: pdfTeX, BibTeX, BibTeX8, makeindex, XeTeX, LuaHBTeX, dvipdfm
 - Each has its own link inventory under `receipts/`
 - Scope: the obligations identified, the reasoning, and where the evidence lives
 
@@ -21,12 +21,20 @@ Each engine is one statically linked program:
 |---|---|
 | pdfTeX (`pdftex`, `pdftex-checkpoint`) | GPL-2.0-only |
 | BibTeX (`bibtex`) | LicenseRef-BibTeX-Web2C-Notices AND LGPL-2.1-or-later |
+| LuaHBTeX (`luatex`) | GPL-3.0-only |
 
 Why pdfTeX is GPL-2.0-only:
 - pdfTeX and web2c are GPL-2.0-or-later; v2 satisfies this
 - Linked Xpdf 4.06 is offered under "GPL v2 or v3"; v2 is elected
 - v2-only and v3 code cannot be combined, so this election fixes the whole unit at GPL-2.0-only
 - This is a choice, recorded in `linked-components.json`, not an inference
+
+Why LuaHBTeX is GPL-3.0-only:
+- LuaTeX core is GPL-2.0-or-later
+- The build links MPlib: its Lua binding `lmplib.c`, `tfmin.w`, `svgout.w` and `pngout.w` are LGPL-3.0-or-later (the MetaPost core `mp.w`, `psout.w`, `mpmath*.w` and `mpstrings.w` are public domain)
+- LGPL-3.0 cannot be combined under GPL-2.0-only
+- Xpdf 4.06 is offered under "GPL v2 only, v3 only, or v2 or v3", so it is taken under GPL-3.0 for this engine
+- pdfTeX, XeTeX and the other engines stay GPL-2.0-only; this is a per-engine choice, recorded in `linked-components.json`
 
 Why BibTeX differs:
 - BibTeX links no Xpdf, libpng or zlib (verified, not assumed)
@@ -157,6 +165,6 @@ They are the reason the workers can be published without auditing the host's net
 
 ## What is still owed
 
-- **Terms for LuaHBTeX**: no link inventory; `pplib` question must be settled against artifacts we built; seed project's evidence was never seeded here (see `THIRD_PARTY_NOTICES.md`)
+- **LuaHBTeX's AVL code**: the link inventory is recorded (`receipts/LINK-INVENTORY.luatex.json`) and `pplib` is absent (no pplib symbols in the link map; Xpdf is linked through the WTPDF adapter). Still owed: confirm PyAvl's upstream licence for the AVL code (`avl.c`, `avl.h`, no licence header) in `libmputil.a`
 - **BibTeX8's notice text**: sources are GPL-1.0-or-later and shipped notice is GPL-2.0 text (which "or later" permits); GPL-1.0 text not in `LICENSES/`
 - **An SBOM**, if downstream consumers want one (link inventory has the information; nothing emits SPDX)
