@@ -27,10 +27,6 @@ function retryExtensions(format) {
     // Lua modules: LuaTeX's kpse searcher asks for require("ltluatex") by its
     // bare name, and kpathsea's lua format adds .lua (then .luc) itself.
     if (format === 51) return [".lua", ".luc"];
-    // OpenType and TrueType fonts: luaotfload asks for a file font such as
-    // [lmroman10-regular], LaTeX's default under LuaTeX, by its bare name.
-    if (format === 47) return [".otf"];
-    if (format === 36) return [".ttf", ".ttc"];
     return [];
 }
 

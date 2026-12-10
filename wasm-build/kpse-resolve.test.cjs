@@ -98,15 +98,6 @@ test("resolveName finds a bare Lua module by appending .lua (format 51)", () => 
     assert.strictEqual(hit.path, "tex/latex/base/ltluatex.lua");
 });
 
-test("resolveName finds a bare OpenType font by appending .otf (format 47)", () => {
-    const idx = makeIndex({
-        "fonts/opentype/public/lm/lmroman10-regular.otf": "fonts/opentype/public/lm",
-    });
-    const hit = resolveName(47, "lmroman10-regular", idx);
-    assert.ok(hit, "expected a hit");
-    assert.strictEqual(hit.path, "fonts/opentype/public/lm/lmroman10-regular.otf");
-});
-
 test("resolveName strips extensions to widen the search too", () => {
     const idx = makeIndex({
         "tex/latex/foo/foo.sty": "tex/latex/foo",
