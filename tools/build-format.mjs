@@ -493,7 +493,8 @@ sandbox.onmessage({ data: { cmd: 'settexliveurl', url: ENDPOINT } })
 
 if (bundlesDir) {
   currentPhase = 'index'
-  sandbox.onmessage({ data: { cmd: 'loadbundleindex', data: bundlesIndexRaw, msgId: 1 } })
+  // bundle-mode.js keeps the index as bytes, as the browser sends it.
+  sandbox.onmessage({ data: { cmd: 'loadbundleindex', data: new TextEncoder().encode(bundlesIndexRaw), msgId: 1 } })
   const loaded = await nextMessage((m) => m.cmd === 'loadbundleindex', 60000, 'the bundle index to load')
   if (loaded.result !== 'ok') {
     console.error(loaded.log ?? '')
