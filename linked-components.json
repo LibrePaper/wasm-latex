@@ -320,6 +320,17 @@
       "staticLinkObligation": "gpl-source"
     },
     {
+      "match": "libxetex.a",
+      "component": "XeTeX font and layout support (texk/web2c/xetexdir)",
+      "license": "GPL-2.0-or-later",
+      "notices": [
+        "LICENSES/GPL-2.0.txt",
+        "LICENSES/XeTeX.txt"
+      ],
+      "source": "texlive-source/texk/web2c/xetexdir",
+      "staticLinkObligation": "gpl-source"
+    },
+    {
       "match": "libluahbtexspecific.a",
       "component": "LuaHBTeX-specific code (luatexdir)",
       "license": "GPL-2.0-or-later",
