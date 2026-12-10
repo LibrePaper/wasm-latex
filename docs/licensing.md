@@ -34,6 +34,7 @@ Why LuaHBTeX is GPL-3.0-only:
 - The build links MPlib: its Lua binding `lmplib.c`, `tfmin.w`, `svgout.w` and `pngout.w` are LGPL-3.0-or-later (the MetaPost core `mp.w`, `psout.w`, `mpmath*.w` and `mpstrings.w` are public domain)
 - LGPL-3.0 cannot be combined under GPL-2.0-only
 - Xpdf 4.06 is offered under "GPL v2 only, v3 only, or v2 or v3", so it is taken under GPL-3.0 for this engine
+- MPlib's AVL code (`mplibdir/avl.c`, `avl.h`, in `libmputil.a`) carries no header but is PyAvl 1.12 with MetaPost's symbol renames; PyAvl's README says "This package, pyavl, is donated to the public domain" (checked against the PyPI sdist `pyavl-1.12_1.tar.bz2`, sha256 `1f0d82b4…e514cf`). LuaTeX's own `luatexdir/utils/avl.c` is GNU libavl, GPL-2.0-or-later
 - pdfTeX, XeTeX and the other engines stay GPL-2.0-only; this is a per-engine choice, recorded in `linked-components.json`
 
 Why BibTeX differs:
@@ -165,6 +166,5 @@ They are the reason the workers can be published without auditing the host's net
 
 ## What is still owed
 
-- **LuaHBTeX's AVL code**: the link inventory is recorded (`receipts/LINK-INVENTORY.luatex.json`) and `pplib` is absent (no pplib symbols in the link map; Xpdf is linked through the WTPDF adapter). Still owed: confirm PyAvl's upstream licence for the AVL code (`avl.c`, `avl.h`, no licence header) in `libmputil.a`
 - **BibTeX8's notice text**: sources are GPL-1.0-or-later and shipped notice is GPL-2.0 text (which "or later" permits); GPL-1.0 text not in `LICENSES/`
 - **An SBOM**, if downstream consumers want one (link inventory has the information; nothing emits SPDX)

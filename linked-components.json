@@ -43,7 +43,7 @@
         "luatex"
       ],
       "combinedTerms": "GPL-3.0-only",
-      "combinedTermsReason": "LuaTeX core is GPL-2.0-or-later, but the build links MPlib, whose Lua binding lmplib.c and tfmin.w, svgout.w and pngout.w are LGPL-3.0-or-later (the MetaPost core mp.w, psout.w, mpmath*.w and mpstrings.w are public domain); LGPL-3.0 cannot be combined under GPL-2.0-only, so the combined LuaHBTeX release is GPL-3.0-only. The linked Xpdf 4.06 copy is offered under \"GPL v2 only, v3 only, or v2 or v3\" and is taken under GPL-3.0 for this engine. pdfTeX, XeTeX and the other engines stay GPL-2.0-only. The MIT WTPDF adapter, LGPL kpathsea/Graphite2/zziplib, Lua, decNumber (ICU License) and the other embedded-library notices are retained; the PyAvl-derived avl.c has no licence header and its upstream licence is unverified."
+      "combinedTermsReason": "LuaTeX core is GPL-2.0-or-later, but the build links MPlib, whose Lua binding lmplib.c and tfmin.w, svgout.w and pngout.w are LGPL-3.0-or-later (the MetaPost core mp.w, psout.w, mpmath*.w and mpstrings.w are public domain); LGPL-3.0 cannot be combined under GPL-2.0-only, so the combined LuaHBTeX release is GPL-3.0-only. The linked Xpdf 4.06 copy is offered under \"GPL v2 only, v3 only, or v2 or v3\" and is taken under GPL-3.0 for this engine. pdfTeX, XeTeX and the other engines stay GPL-2.0-only. The MIT WTPDF adapter, LGPL kpathsea/Graphite2/zziplib, Lua, decNumber (ICU License) and the other embedded-library notices are retained; the PyAvl-derived avl.c and avl.h are public domain (PyAvl's README donates the package to the public domain)."
     },
     "dvipdfm": {
       "modules": [
@@ -429,8 +429,8 @@
     {
       "match": "libmputil.a",
       "component": "decNumber and PyAvl-derived AVL code",
-      "licenseChoice": "decNumber is IBM's, under the ICU License 1.8.1 and later. avl.c and avl.h derive from PyAvl and carry no licence header; PyAvl's upstream licence is unverified and still owed (docs/licensing.md).",
-      "license": "LicenseRef-decNumber-ICU AND LicenseRef-PyAvl-unverified",
+      "licenseChoice": "decNumber is IBM's, under the ICU License 1.8.1 and later. avl.c and avl.h derive from PyAvl 1.12 (Richard McGraw), whose README states \"This package, pyavl, is donated to the public domain\"; MetaPost's changes to them (symbol renames, const) are public domain like the MetaPost core.",
+      "license": "LicenseRef-decNumber-ICU AND LicenseRef-PyAvl-public-domain",
       "notices": [
         "LICENSES/decNumber.txt"
       ],
