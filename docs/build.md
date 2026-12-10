@@ -150,6 +150,10 @@ TeX stamps the dump with the current date. The harness freezes the clock at `SOU
 
 XeTeX runs with `-synctex=1` and the worker returns the `.synctex(.gz)` bytes on the compile reply as a `synctex` field, mirroring `pdftex-worker.js`.
 
+### LuaTeX
+
+`make engines` builds the LuaHBTeX engine with `wasm-build/build-luatex-fromsource.sh` (`Dockerfile.luatex`, TeX Live 2026 source). `make format` dumps `luatex.fmt` with `--engine luatex`, which needs the `luaotfload-names.lua` font database from `make luanames` (`tools/luaotfload-names.mjs`). The LuaTeX formats ship as `luatex.fmt` and `luatex.fmt.gz`.
+
 ## SHA-256 module
 
 `wasm-build/kpse-resolve.cjs` verifies bundles with `sha256Hex`, which runs inside a synchronous callback from the TeX engine, so `crypto.subtle` cannot be used. It is a small `no_std` Rust crate in `wasm-build/sha256`, compiled to wasm and embedded as base64 between the `BEGIN`/`END GENERATED SHA256 WASM` markers.
