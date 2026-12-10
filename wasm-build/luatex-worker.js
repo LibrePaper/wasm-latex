@@ -621,10 +621,6 @@ function resolveCdn(reqname, format) {
  *  only ever needed this bare fallback. */
 const BARE_STORED_FORMATS = new Set([3, 33]) // tfm, vf
 
-// Font formats whose bare-name requests get the format's extension: 47 is
-// OpenType, 36 TrueType.
-const BARE_FONT_EXTENSIONS = { 47: ['.otf'], 36: ['.ttf', '.ttc'] }
-
 function kpse_find_file_impl(nameptr, format, _mustexist) {
   const reqname = UTF8ToString(nameptr)
   if (reqname.includes('/')) return 0
@@ -643,18 +639,7 @@ function kpse_find_file_impl(nameptr, format, _mustexist) {
   }
 
   if (self.bundleMode.active) {
-    let result = self.bundleMode.resolve(reqname, format)
-    // luaotfload asks for a file font such as [lmroman10-regular], LaTeX's
-    // default under LuaTeX, by its bare name; kpathsea would add the font
-    // format's extension. Only this worker does so: XeTeX relies on the bare
-    // name missing, and kpse-resolve.js is shared with it.
-    const fontExtensions = BARE_FONT_EXTENSIONS[format]
-    if (result.absent && fontExtensions && !/\.[A-Za-z0-9]+$/.test(reqname)) {
-      for (const ext of fontExtensions) {
-        const withExt = self.bundleMode.resolve(reqname + ext, format)
-        if (withExt.path !== undefined) { result = withExt; break }
-      }
-    }
+    const result = self.bundleMode.resolve(reqname, format)
     if (!result.fallthrough) {
       if (result.path !== undefined) {
         texlive200[cacheKey] = result.path
