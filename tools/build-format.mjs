@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build a pdfTeX or XeTeX format (.fmt) from a built engine and a local texmf tree.
+// Build a pdfTeX, XeTeX or LuaTeX format (.fmt) from a built engine and a local texmf tree.
 //
 // Upstream dumps the format out of a Playwright-driven browser page that imports
 // LibrePaper's former TypeScript host and pulls every input from a CDN over
@@ -21,8 +21,8 @@
 // Every resolved file is recorded with its sha256 in the evidence JSON, which
 // is what makes the format's inputs auditable without trusting a mirror.
 //
-// --engine (default pdftex) switches to xetex.{wasm,worker.js}. The two
-// engines share one CDN/XHR layout (xetex-worker.js's own header says so: "shares
+// --engine (default pdftex) switches to xetex.{wasm,worker.js} or
+// luatex.{wasm,worker.js}. The engines share one CDN/XHR layout (xetex-worker.js's own header says so: "shares
 // pdftex/<format>/<name> with the pdfTeX mirror"), so almost everything below is
 // engine-agnostic. Three things are genuinely different for XeTeX and are called
 // out at their point of use:
@@ -37,6 +37,19 @@
 //      26, name `xetexfontlist.txt` — a file with no counterpart in the texmf tree.
 //      This harness generates it from the fonts under fonts/opentype and
 //      fonts/truetype using `otfinfo` (build-time only; never runs in the sandbox).
+//
+// LuaTeX (--engine luatex) follows XeTeX's protocol (no `loadformat`; the format is
+// fetched through the kpse hook as format 10, under the name `luatex` given to
+// `--fmt=` in luatex-entry.c) and differs in these ways:
+//   1. No ICU data and no xetexfontlist.txt: neither is needed to build the format.
+//   2. luaotfload resolves fonts by name from a database, kpse format 51, name
+//      `luaotfload-names.lua`. It has no counterpart in the texmf tree; it is built
+//      by tools/luaotfload-names.mjs (needs Docker) and handed in with
+//      --luaotfload-names <file>.
+//   3. The engine writes the PDF itself (no dvipdfm stage). Without the names DB,
+//      fontspec silently falls back to Computer Modern and still yields a PDF, so
+//      the smoke checks the log and that the PDF names LMRoman10-Regular.
+//   4. --bundles is not supported yet.
 
 import { createHash } from 'node:crypto'
 import { gzipSync, inflateSync } from 'node:zlib'
@@ -58,8 +71,8 @@ function arg(name, fallback) {
 }
 
 const engine = arg('engine', 'pdftex')
-if (engine !== 'pdftex' && engine !== 'xetex') {
-  console.error(`unsupported --engine ${engine} (pdftex or xetex)`)
+if (engine !== 'pdftex' && engine !== 'xetex' && engine !== 'luatex') {
+  console.error(`unsupported --engine ${engine} (pdftex, xetex or luatex)`)
   process.exit(2)
 }
 const engineWasmName = `${engine}.wasm`
@@ -103,6 +116,10 @@ if (bundlesDir && engine === 'xetex') {
   console.error('--bundles with --engine xetex is not supported yet (the xetex worker fetches ICU data by bare name, which a bundle dir has no entry for)')
   process.exit(2)
 }
+if (bundlesDir && engine === 'luatex') {
+  console.error('--bundles with --engine luatex is not supported yet')
+  process.exit(2)
+}
 let bundlesIndexRaw = null
 let bundlesIndex = null
 if (bundlesDir) {
@@ -112,8 +129,17 @@ if (bundlesDir) {
 }
 
 if (!texmfDirs.length || texmfDirs.some((d) => !fs.existsSync(d))) {
-  console.error('usage: node tools/build-format.mjs [--engine pdftex|xetex] --texmf <tree> [--texmf <tree>...] [--out file] [--evidence file]')
+  console.error('usage: node tools/build-format.mjs [--engine pdftex|xetex|luatex] --texmf <tree> [--texmf <tree>...] [--luaotfload-names file] [--out file] [--evidence file]')
   console.error('the texmf trees are the format\'s only input besides the engine; there is no network fallback')
+  process.exit(2)
+}
+
+// --luaotfload-names <file> (luatex only): the font-names database luaotfload
+// reads as kpse format 51. It is built by tools/luaotfload-names.mjs (Docker).
+const luaotfloadNamesPath = arg('luaotfload-names', null)
+if (engine === 'luatex' && (!luaotfloadNamesPath || !fs.existsSync(luaotfloadNamesPath))) {
+  console.error('--engine luatex needs --luaotfload-names <file>: the font-names database luaotfload reads by name.')
+  console.error('Build it with tools/luaotfload-names.mjs (buildLuaotfloadNames, which needs Docker) and pass the file it writes.')
   process.exit(2)
 }
 
@@ -452,6 +478,11 @@ if (engine === 'xetex') {
   extraFiles.set('26/xetexfontlist.txt', Buffer.from(buildXetexFontList(texmfDirs, { log }), 'utf8'))
 }
 
+// LuaTeX only: the luaotfload font-names database, kpse format 51.
+if (engine === 'luatex') {
+  extraFiles.set('51/luaotfload-names.lua', fs.readFileSync(luaotfloadNamesPath))
+}
+
 const { sandbox, waitFor: nextMessage } = bootEngine(engineWorkerName, engineWasmName)
 
 // The module's postRun posts a bare {result:'ok'} once the runtime is up.
@@ -507,8 +538,8 @@ const sha = createHash('sha256').update(fmt).digest('hex')
 // the request could plausibly arrive as, so the smoke compile below (and any
 // later compile in this same process) is served from memory, not the disk.
 let engineFmtGz = null
-if (engine === 'xetex') {
-  // xetex-entry.c hardcodes `--fmt=xetex` regardless of --out; that is
+if (engine === 'xetex' || engine === 'luatex') {
+  // xetex-entry.c hardcodes `--fmt=xetex` (luatex-entry.c: `--fmt=luatex`) regardless of --out; that is
   // the bare name kpathsea (format 10, fmt) will ask for, with or without the
   // .fmt extension depending on how the request reaches kpse_find_file_impl.
   const base = `${engine}`
@@ -533,7 +564,61 @@ if (unknownFormats.size) {
 // XeTeX, compiles straight against the format served through the kpse hook,
 // so a broken format fails here rather than in a browser.
 if (process.argv.includes('--smoke') || process.argv.includes('--smoke-both')) {
-  if (engine === 'pdftex') {
+  if (engine === 'luatex') {
+    // LuaTeX writes the PDF itself. A format without the names DB (or with a
+    // broken luaotfload) still produces a PDF in Computer Modern, so the fontspec
+    // variants check the log and the embedded font name, not just the header.
+    currentPhase = 'smoke'
+    const fontVariantGiven = process.argv.includes('--font-variant')
+    const fontspecRun = process.argv.includes('--smoke-both') || (fontVariantGiven && !smokeDocPath)
+    const variants = process.argv.includes('--smoke-both')
+      ? ['name', 'file']
+      : fontspecRun ? [arg('font-variant', 'name')] : ['plain']
+    for (const variant of variants) {
+      const fontArg = variant === 'file' ? 'lmroman10-regular.otf' : 'Latin Modern Roman'
+      const doc = variant === 'plain'
+        ? (smokeDocPath
+            ? fs.readFileSync(smokeDocPath, 'utf8')
+            : ['\\documentclass{article}', '\\begin{document}', 'Format smoke test. $E = mc^2$', '\\end{document}', ''].join('\n'))
+        : [
+            '\\documentclass{article}',
+            '\\usepackage{fontspec}',
+            `\\setmainfont{${fontArg}}`,
+            '\\begin{document}',
+            'Smoke: $E=mc^2$ and some text in Latin Modern.',
+            '\\end{document}',
+            '',
+          ].join('\n')
+      sandbox.onmessage({ data: { cmd: 'writefile', url: 'main.tex', src: doc } })
+      await nextMessage((m) => m.cmd === 'writefile', 30000, 'the document to be written')
+      sandbox.onmessage({ data: { cmd: 'setmainfile', url: 'main.tex' } })
+      sandbox.onmessage({ data: { cmd: 'compilelatex' } })
+      const run = await nextMessage((m) => m.cmd === 'compile', 10 * 60 * 1000, `the smoke compile (${variant})`)
+      const pdf = run.pdf ? Buffer.from(run.pdf) : null
+      const what = variant === 'plain' ? 'the smoke document' : `\\setmainfont{${fontArg}}`
+      const problems = []
+      if (run.result !== 'ok') problems.push('the compile did not succeed')
+      if (!pdf || pdf.subarray(0, 5).toString() !== '%PDF-') problems.push('no PDF was produced')
+      if (variant !== 'plain') {
+        const runLog = run.log ?? ''
+        if (runLog.includes('fontspec Error')) problems.push('the log contains "fontspec Error"')
+        if (runLog.includes('not loadable')) problems.push('the log contains "not loadable"')
+        if (pdf && !pdfIncludesText(pdf, 'LMRoman10-Regular')) problems.push('the PDF does not name the font LMRoman10-Regular (fell back to another font?)')
+      }
+      if (problems.length) {
+        console.error(run.log ?? '')
+        console.error(`\nsmoke compile (${variant}) failed with ${what}: ${problems.join('; ')}`)
+        process.exit(1)
+      }
+      if (verbose) log(run.log ?? '')
+      log(`smoke    (${variant}) compiled a ${pdf.length} byte PDF with ${what}${variant === 'plain' ? '' : ', embeds LMRoman10-Regular'}`)
+      if (arg('pdf-out', null)) {
+        const pdfOut = path.resolve(arg('pdf-out', null)).replace(/(\.pdf)?$/, `.${variant}.pdf`)
+        fs.writeFileSync(pdfOut, pdf)
+        log(`smoke    (${variant}) pdf written to ${path.relative(process.cwd(), pdfOut)}`)
+      }
+    }
+  } else if (engine === 'pdftex') {
     currentPhase = 'smoke'
     const doc = smokeDocPath
       ? fs.readFileSync(smokeDocPath, 'utf8')
