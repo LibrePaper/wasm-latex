@@ -86,6 +86,49 @@ test("resolveName finds bare xkeyval by appending .tex", () => {
     assert.strictEqual(hit.path, "tex/generic/xkeyval/xkeyval.tex");
 });
 
+test("resolveName finds bare opentype lmroman10-regular by appending .otf", () => {
+    const idx = makeIndex({
+        "fonts/opentype/public/lm/lmroman10-regular.otf": "fonts/public/lm",
+    });
+    const hit = resolveName(47, "lmroman10-regular", idx);
+    assert.ok(hit, "expected a hit");
+    assert.ok(hit.path.endsWith("/lmroman10-regular.otf"), hit.path);
+});
+
+test("resolveName finds bare truetype name by appending .ttf", () => {
+    const idx = makeIndex({
+        "fonts/truetype/dejavu/DejaVuSans.ttf": "fonts/dejavu",
+    });
+    const hit = resolveName(36, "DejaVuSans", idx);
+    assert.ok(hit, "expected a hit");
+    assert.ok(hit.path.endsWith("/DejaVuSans.ttf"), hit.path);
+});
+
+test("resolveName finds an opentype file requested with the truetype format", () => {
+    // xdvipdfmx asks for lmroman17-regular.otf as kpse format 36.
+    const idx = makeIndex({
+        "fonts/opentype/public/lm/lmroman17-regular.otf": "fonts/public/lm",
+    });
+    const hit = resolveName(36, "lmroman17-regular.otf", idx);
+    assert.ok(hit, "expected a hit");
+    assert.strictEqual(hit.path, "fonts/opentype/public/lm/lmroman17-regular.otf");
+});
+
+test("rankPaths prefers a format's own font tree over the other sfnt tree", () => {
+    const paths = ["fonts/opentype/a/x.ttf", "fonts/truetype/b/x.ttf"];
+    assert.deepStrictEqual(rankPaths(36, paths)[0], "fonts/truetype/b/x.ttf");
+    assert.deepStrictEqual(rankPaths(47, paths)[0], "fonts/opentype/a/x.ttf");
+});
+
+test("resolveName finds bare type1 name by appending .pfb", () => {
+    const idx = makeIndex({
+        "fonts/type1/public/cm/cmr10.pfb": "fonts/public/cm",
+    });
+    const hit = resolveName(32, "cmr10", idx);
+    assert.ok(hit, "expected a hit");
+    assert.ok(hit.path.endsWith("/cmr10.pfb"), hit.path);
+});
+
 test("resolveName finds a bare Lua module by appending .lua (format 51)", () => {
     const idx = makeIndex({
         "tex/latex/base/ltluatex.lua": "core",

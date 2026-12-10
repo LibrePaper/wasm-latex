@@ -24,6 +24,9 @@ function retryExtensions(format) {
     if (format === 3) return [".tfm"];
     if (format === 33) return [".vf"];
     if (format === 7) return [".bst"];
+    if (format === 47) return [".otf"];
+    if (format === 36) return [".ttf", ".ttc"];
+    if (format === 32) return [".pfb"];
     // Lua modules: LuaTeX's kpse searcher asks for require("ltluatex") by its
     // bare name, and kpathsea's lua format adds .lua (then .luc) itself.
     if (format === 51) return [".lua", ".luc"];
@@ -99,9 +102,12 @@ var FORMAT_SEARCH_ORDER = {
     28: ['web2c/'],                               // pool files
     32: ['fonts/type1/'],                         // .pfb
     33: ['fonts/vf/'],                            // virtual fonts
-    36: ['fonts/truetype/'],
+    // xdvipdfmx asks for OpenType fonts with the truetype format (36) and for
+    // TrueType fonts with the opentype format, so each sfnt format also offers
+    // the other's tree, after its own.
+    36: ['fonts/truetype/', 'fonts/opentype/'],
     44: ['fonts/enc/'],                           // encodings
-    47: ['fonts/opentype/'],
+    47: ['fonts/opentype/', 'fonts/truetype/'],
     48: ['tex/generic/config/', 'web2c/'],        // pdftex.cfg
     // .lua: TeX Live's LUAINPUTS.lualatex, $TEXMF/scripts/{$progname,$engine,}/{lua,}//
     // then $TEXMF/tex/{lualatex,latex,luatex,generic,}//. LaTeX's own Lua
