@@ -371,7 +371,11 @@ self.onmessage = (ev) => {
   } else if (cmd === 'mkdir') {
     try {
       FS.mkdir(`${WORKROOT}/${data.url}`)
-    } catch {}
+      self.postMessage({ result: 'ok', cmd: 'mkdir' })
+    } catch (e) {
+      // EEXIST (errno 20) is success: the host creates every directory of a nested path.
+      self.postMessage({ result: e && e.errno === 20 ? 'ok' : 'failed', cmd: 'mkdir' })
+    }
   } else if (cmd === 'writefile') {
     try {
       FS.writeFile(`${WORKROOT}/${data.url}`, data.src)
