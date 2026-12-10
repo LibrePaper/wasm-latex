@@ -61,6 +61,9 @@ export function buildLuaotfloadNames(texmfDist, { image = 'luatex-wasm', epoch =
       '-v', `${work}:/work`,
       '-v', `${varDir}:/work/var`,
       '-w', '/work',
+      // Run as the invoking user so the files the container writes into the
+      // temporary work dir are ours to delete afterwards.
+      ...(process.getuid ? ['--user', `${process.getuid()}:${process.getgid()}`] : []),
       '-e', 'TEXMFCNF=/work', '-e', 'HOME=/work/home', '-e', 'TERM=dumb',
       '-e', `SOURCE_DATE_EPOCH=${epoch}`,
       '--entrypoint', 'sh', image, '-c', SCRIPT,

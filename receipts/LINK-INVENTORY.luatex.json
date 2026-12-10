@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "family": "luatex",
+  "combinedTerms": "GPL-3.0-only",
+  "combinedTermsReason": "LuaTeX core is GPL-2.0-or-later, but the build links MPlib, whose Lua binding lmplib.c and tfmin.w, svgout.w and pngout.w are LGPL-3.0-or-later (the MetaPost core mp.w, psout.w, mpmath*.w and mpstrings.w are public domain); LGPL-3.0 cannot be combined under GPL-2.0-only, so the combined LuaHBTeX release is GPL-3.0-only. The linked Xpdf 4.06 copy is offered under \"GPL v2 only, v3 only, or v2 or v3\" and is taken under GPL-3.0 for this engine. pdfTeX, XeTeX and the other engines stay GPL-2.0-only. The MIT WTPDF adapter, LGPL kpathsea/Graphite2/zziplib, Lua, decNumber (ICU License) and the other embedded-library notices are retained; the PyAvl-derived avl.c has no licence header and its upstream licence is unverified.",
+  "modules": [
+    {
+      "name": "luatex",
+      "wasm": {
+        "bytes": 6605258,
+        "sha256": "fd64ed9156fcb510854ccac4ff948593fe924e920cd6fee1f2d0ae6bb697c02d"
+      },
+      "archives": 28,
+      "objects": 4
+    }
+  ],
+  "linked": [
+    {
+      "kind": "archive",
+      "component": "Aladdin MD5 (texk/web2c/libmd5)",
+      "version": null,
+      "license": "Zlib",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/texk/web2c/libmd5",
+      "notices": [
+        "LICENSES/Aladdin-MD5.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libmd5.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "compiler-rt",
+      "version": null,
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "toolchain: emscripten/emsdk 3.1.46",
+      "notices": [
+        "LICENSES/Apache-2.0.txt",
+        "LICENSES/LLVM-exception.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libcompiler_rt.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "decNumber and PyAvl-derived AVL code",
+      "version": null,
+      "license": "LicenseRef-decNumber-ICU AND LicenseRef-PyAvl-unverified",
+      "licenseChoice": "decNumber is IBM's, under the ICU License 1.8.1 and later. avl.c and avl.h derive from PyAvl and carry no licence header; PyAvl's upstream licence is unverified and still owed (docs/licensing.md).",
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/texk/web2c/mplibdir",
+      "notices": [
+        "LICENSES/decNumber.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libmputil.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "dlmalloc (via Emscripten)",
+      "version": null,
+      "license": "CC-PDDC",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "toolchain: emscripten/emsdk 3.1.46",
+      "notices": [
+        "LICENSES/Emscripten-3.1.46.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libdlmalloc.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "Emscripten libc (musl)",
+      "version": null,
+      "license": "MIT",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "toolchain: emscripten/emsdk 3.1.46",
+      "notices": [
+        "LICENSES/musl.txt",
+        "LICENSES/Emscripten-3.1.46.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libc.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "Emscripten sockets",
+      "version": null,
+      "license": "MIT",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "toolchain: emscripten/emsdk 3.1.46",
+      "notices": [
+        "LICENSES/Emscripten-3.1.46.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libsockets.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "Emscripten syscall stubs",
+      "version": null,
+      "license": "MIT",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "toolchain: emscripten/emsdk 3.1.46",
+      "notices": [
+        "LICENSES/Emscripten-3.1.46.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libstubs.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "FontForge-derived fontloader (George Williams)",
+      "version": null,
+      "license": "LicenseRef-FontForge-BSD",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/texk/web2c/luatexdir/luafontloader",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libff.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "Graphite2",
+      "version": null,
+      "license": "LGPL-2.1-or-later",
+      "licenseChoice": "Graphite2 is multi-licensed (LGPL-2.1-or-later, MPL-1.1, GPL-2.0-or-later); the LGPL option is retained per THIRD_PARTY_NOTICES.md, \"Emscripten and ports\".",
+      "staticLinkObligation": "lgpl-relink",
+      "source": "texlive-source/libs/graphite2",
+      "notices": [
+        "LICENSES/Graphite2.txt"
+      ],
+      "relink": "RELINK.md",
+      "selectedAs": [
+        "/build/wasm/libs/graphite2/libgraphite2.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "HarfBuzz",
+      "version": null,
+      "license": "MIT",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/libs/harfbuzz",
+      "notices": [
+        "LICENSES/HarfBuzz.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/build/wasm/libs/harfbuzz/libharfbuzz.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "kpathsea",
+      "version": null,
+      "license": "LGPL-2.1-or-later",
+      "licenseChoice": null,
+      "staticLinkObligation": "lgpl-relink",
+      "source": "texlive-source/texk/kpathsea",
+      "notices": [
+        "LICENSES/LGPL-2.1.txt"
+      ],
+      "relink": "RELINK.md",
+      "selectedAs": [
+        "/build/wasm/texk/kpathsea/.libs/libkpathsea.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "libc++",
+      "version": null,
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "toolchain: emscripten/emsdk 3.1.46",
+      "notices": [
+        "LICENSES/Apache-2.0.txt",
+        "LICENSES/LLVM-exception.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libc++-noexcept.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "libc++abi",
+      "version": null,
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "toolchain: emscripten/emsdk 3.1.46",
+      "notices": [
+        "LICENSES/Apache-2.0.txt",
+        "LICENSES/LLVM-exception.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libc++abi-noexcept.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "libpng",
+      "version": null,
+      "license": "libpng-2.0",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/libs/libpng",
+      "notices": [
+        "LICENSES/libpng.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/build/wasm/libs/libpng/libpng.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "Lua",
+      "version": "5.3",
+      "license": "MIT",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/libs/lua53",
+      "notices": [
+        "LICENSES/Lua-5.3.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/build/wasm/libs/lua53/.libs/libtexlua53.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "lua-harfbuzz",
+      "version": null,
+      "license": "MIT",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/texk/web2c/luatexdir/luaharfbuzz",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libluaharfbuzz.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "lua-harfbuzz (subset)",
+      "version": null,
+      "license": "MIT",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/texk/web2c/luatexdir/luaharfbuzz",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libluaharfbuzzsubset.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "luaffi",
+      "version": null,
+      "license": "MIT AND BSD",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/texk/web2c/luatexdir/luaffi",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libluaffi.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "LuaFileSystem, LuaZip, Lua zlib binding, LPeg, Selene Unicode and luamd5",
+      "version": null,
+      "license": "MIT",
+      "licenseChoice": "Mixed MIT and Lua 5.0 licence notices; the exact notices are indexed in LuaHBTeX-embedded.txt.",
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/texk/web2c/luatexdir",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt",
+        "LICENSES/Lua-5.3.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libluamisc.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "LuaHBTeX-specific code (luatexdir)",
+      "version": null,
+      "license": "GPL-2.0-or-later",
+      "licenseChoice": null,
+      "staticLinkObligation": "gpl-source",
+      "source": "texlive-source/texk/web2c/luatexdir",
+      "notices": [
+        "LICENSES/GPL-2.0.txt",
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libluahbtexspecific.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "LuaSocket",
+      "version": null,
+      "license": "MIT",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/texk/web2c/luatexdir/luasocket",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libluasocket.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "LuaTeX core (includes SyncTeX, libluatex_a-synctex.o)",
+      "version": null,
+      "license": "GPL-2.0-or-later",
+      "licenseChoice": null,
+      "staticLinkObligation": "gpl-source",
+      "source": "texlive-source/texk/web2c/luatexdir",
+      "notices": [
+        "LICENSES/GPL-2.0.txt",
+        "LICENSES/LuaHBTeX-embedded.txt",
+        "LICENSES/SyncTeX.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libluatex.a"
+      ]
+    },
+    {
+      "kind": "objects",
+      "component": "LuaTeX core (texk/web2c/luatexdir)",
+      "license": "GPL-2.0-or-later",
+      "staticLinkObligation": "gpl-source",
+      "source": "texlive-source/texk/web2c/luatexdir",
+      "notices": [
+        "LICENSES/GPL-2.0.txt",
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "objectCount": 1,
+      "selectedAs": [
+        "luahbtex-luatex.o"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "MPlib",
+      "version": null,
+      "license": "LGPL-3.0-or-later",
+      "licenseChoice": "The MetaPost core (mp.w, psout.w, mpmath*.w, mpstrings.w) is public domain; tfmin.w, svgout.w and pngout.w are LGPL-3.0-or-later. Combined into the GPL-3.0-only LuaHBTeX release.",
+      "staticLinkObligation": "lgpl-relink",
+      "source": "texlive-source/texk/web2c/mplibdir",
+      "notices": [
+        "LICENSES/LGPL-3.0.txt",
+        "LICENSES/GPL-3.0.txt"
+      ],
+      "relink": "RELINK.md",
+      "selectedAs": [
+        "libmplibcore.a"
+      ]
+    },
+    {
+      "kind": "objects",
+      "component": "MPlib Lua binding (lmplib.c)",
+      "license": "LGPL-3.0-or-later",
+      "staticLinkObligation": "lgpl-relink",
+      "source": "texlive-source/texk/web2c/luatexdir/lua",
+      "notices": [
+        "LICENSES/LGPL-3.0.txt",
+        "LICENSES/GPL-3.0.txt"
+      ],
+      "objectCount": 1,
+      "selectedAs": [
+        "luahbtex-lmplib.o"
+      ]
+    },
+    {
+      "kind": "objects",
+      "component": "This repository's engine shims (wasm-build/*.c), seeded from WasmTex",
+      "license": "MIT",
+      "staticLinkObligation": "notice",
+      "source": "repo/wasm-build",
+      "notices": [
+        "LICENSE",
+        "LICENSES/WasmTex.txt"
+      ],
+      "objectCount": 2,
+      "selectedAs": [
+        "kpse-hook.o",
+        "luatex-entry.o"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "unilib (George Williams)",
+      "version": null,
+      "license": "LicenseRef-FontForge-BSD",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/texk/web2c/luatexdir/unilib",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libunilib.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "web2c runtime library (texk/web2c/lib)",
+      "version": null,
+      "license": "GPL-2.0-or-later",
+      "licenseChoice": null,
+      "staticLinkObligation": "gpl-source",
+      "source": "texlive-source/texk/web2c/lib",
+      "notices": [
+        "LICENSES/GPL-2.0.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "lib/lib.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "Xpdf",
+      "version": "4.06",
+      "license": "GPL-2.0-only",
+      "licenseChoice": "Offered as GPL v2 or v3; v2 elected for the combined unit.",
+      "staticLinkObligation": "gpl-source",
+      "source": "texlive-source/libs/xpdf",
+      "notices": [
+        "LICENSES/Xpdf-4.06-GPL-2.0.txt",
+        "LICENSES/Xpdf-4.06-README.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/build/wasm/libs/xpdf/libxpdf.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "zlib",
+      "version": null,
+      "license": "Zlib",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/libs/zlib",
+      "notices": [
+        "LICENSES/zlib.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "/build/wasm/libs/zlib/libz.a"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "zziplib",
+      "version": null,
+      "license": "LGPL-2.0-or-later OR MPL-1.1",
+      "licenseChoice": null,
+      "staticLinkObligation": "lgpl-relink",
+      "source": "texlive-source/libs/zziplib",
+      "notices": [
+        "LICENSES/zziplib.txt"
+      ],
+      "relink": "RELINK.md",
+      "selectedAs": [
+        "/build/wasm/libs/zziplib/libzzip.a"
+      ]
+    }
+  ],
+  "requiredNotices": [
+    "LICENSE",
+    "LICENSES/Aladdin-MD5.txt",
+    "LICENSES/Apache-2.0.txt",
+    "LICENSES/Emscripten-3.1.46.txt",
+    "LICENSES/GPL-2.0.txt",
+    "LICENSES/GPL-3.0.txt",
+    "LICENSES/Graphite2.txt",
+    "LICENSES/HarfBuzz.txt",
+    "LICENSES/LGPL-2.1.txt",
+    "LICENSES/LGPL-3.0.txt",
+    "LICENSES/LLVM-exception.txt",
+    "LICENSES/Lua-5.3.txt",
+    "LICENSES/LuaHBTeX-embedded.txt",
+    "LICENSES/SyncTeX.txt",
+    "LICENSES/WasmTex.txt",
+    "LICENSES/Xpdf-4.06-GPL-2.0.txt",
+    "LICENSES/Xpdf-4.06-README.txt",
+    "LICENSES/decNumber.txt",
+    "LICENSES/libpng.txt",
+    "LICENSES/musl.txt",
+    "LICENSES/zlib.txt",
+    "LICENSES/zziplib.txt"
+  ]
+}

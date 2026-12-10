@@ -309,11 +309,12 @@
     },
     {
       "match": "libluatex.a",
-      "component": "LuaTeX core",
+      "component": "LuaTeX core (includes SyncTeX, libluatex_a-synctex.o)",
       "license": "GPL-2.0-or-later",
       "notices": [
         "LICENSES/GPL-2.0.txt",
-        "LICENSES/LuaHBTeX-embedded.txt"
+        "LICENSES/LuaHBTeX-embedded.txt",
+        "LICENSES/SyncTeX.txt"
       ],
       "source": "texlive-source/texk/web2c/luatexdir",
       "staticLinkObligation": "gpl-source"
