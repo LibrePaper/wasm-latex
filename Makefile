@@ -78,6 +78,7 @@ test:  ## Unit tests, pin check, and the resolver test
 	node tools/build-mirror.test.mjs
 	node tools/latexml-release.test.mjs
 	node tools/link-inventory-latexml.test.mjs
+	node tools/link-inventory-relative.test.mjs
 	node wasm-build/latexml-worker.test.cjs
 	node wasm-build/write-latexml-receipt.test.mjs
 	node wasm-build/kpse-resolve.test.cjs

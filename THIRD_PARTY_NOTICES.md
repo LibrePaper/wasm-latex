@@ -97,13 +97,15 @@ not covered solely by the seed project's MIT license.
 | makeindex | The identical MakeIndex Distribution Notice, plus LGPL-2.1-or-later kpathsea with complete-source relink support. The WebAssembly port is a modified version and the release notice says how to obtain its source. |
 | XeTeX | **GPL-2.0-only for this combined release**, plus the XeTeX notice. Xpdf 4.06 and FreeType are selected under GPL-2.0-only. The MIT WTPDF adapter, LGPL kpathsea/Graphite2/TECkit, ICU, HarfBuzz, libpng, zlib, and other notices are retained. |
 | dvipdfmx | GPL-2.0-or-later terms, plus kpathsea, FreeType, libpng, zlib, and other linked-library terms. |
-| LuaHBTeX | **GPL-2.0-only for this combined release**: LuaHBTeX permits GPL-2.0-or-later and Xpdf 4.06 is selected under GPL-2.0-only. The MIT WTPDF/SHA-2 code, LGPL kpathsea/Graphite2/zziplib, Lua and other embedded-library notices are retained. |
+| LuaHBTeX | **GPL-3.0-only for this combined release**: the build links MPlib, whose Lua binding `lmplib.c` and `tfmin.w`, `svgout.w` and `pngout.w` are LGPL-3.0-or-later (the MetaPost core is public domain), and LGPL-3.0 cannot be combined under GPL-2.0-only. Xpdf 4.06 is offered under GPL v2 only, v3 only, or v2 or v3, so it is taken under GPL-3.0 here; LuaTeX core is GPL-2.0-or-later. The MIT WTPDF/SHA-2 code, LGPL kpathsea/Graphite2/zziplib, Lua, decNumber (ICU License) and other embedded-library notices are retained. The PyAvl-derived `avl.c` carries no licence header; its upstream licence is unverified. |
 
 Relevant license texts included here are:
 
 - [`LICENSES/GPL-2.0.txt`](LICENSES/GPL-2.0.txt)
 - [`LICENSES/GPL-3.0.txt`](LICENSES/GPL-3.0.txt)
 - [`LICENSES/LGPL-2.1.txt`](LICENSES/LGPL-2.1.txt)
+- [`LICENSES/LGPL-3.0.txt`](LICENSES/LGPL-3.0.txt)
+- [`LICENSES/decNumber.txt`](LICENSES/decNumber.txt)
 - [`LICENSES/MakeIndex.txt`](LICENSES/MakeIndex.txt)
 - [`LICENSES/BibTeX.txt`](LICENSES/BibTeX.txt)
 - [`LICENSES/XeTeX.txt`](LICENSES/XeTeX.txt)
@@ -158,10 +160,17 @@ valid private or historical grant.
 
 Upstream reported that its WTPDF/Xpdf XeTeX and LuaHBTeX candidates no longer contain
 this dependency, in build-evidence documents (`xetex-wtpdf-23f2ce1.md`,
-`luahbtex-wtpdf-666663b.md`) that were not seeded into this repository. Neither engine
-has been built here yet. Treat the blocker as standing for anything built here until
-a link audit of our own XeTeX and LuaHBTeX artifacts is recorded — an upstream claim
-whose evidence we do not hold is not our evidence. Linked
+`luahbtex-wtpdf-666663b.md`) that were not seeded into this repository. An upstream
+claim whose evidence we do not hold is not our evidence.
+
+Our own LuaHBTeX artifact has now been audited. Its link map contains no pplib symbols
+(no matches for pplib, ppdoc, ppxref, ppload or utilsha); `libxpdf.a` is linked instead,
+through the WTPDF adapter. The inventory is
+`receipts/LINK-INVENTORY.luatex.json`. For the LuaHBTeX artifact, the
+pplib blocker is therefore settled.
+
+XeTeX has not been audited here yet. Treat the blocker as standing for it, and for
+anything else built here, until a link audit of that artifact is recorded. Linked
 component notices, license selections, and the relink method are now recorded in the
 machine-readable inventory; the corresponding-source, security, compatibility, and
 public-audit gates still apply.

@@ -169,7 +169,13 @@ for (const name of modules) {
   const map = fs.readFileSync(mapPath, 'utf8')
 
   const seenArchives = new Set()
-  for (const m of map.matchAll(/(\/[^\s(]*\.a)\b/g)) seenArchives.add(m[1])
+  // Absolute archive paths. The lookbehind skips the tail of a relative path
+  // such as `lib/lib.a(`, which the relative pattern below records whole.
+  for (const m of map.matchAll(/(?<![\w.+-])(\/[^\s(]*\.a)\b/g)) seenArchives.add(m[1])
+  // Some maps (LuaTeX's) name archives by relative path, e.g. `libluatex.a(obj.o)`
+  // or `lib/lib.a(...)`. The `(` that opens the member list marks a real archive
+  // input and keeps symbol names that merely end in `.a` out of the inventory.
+  for (const m of map.matchAll(/(?<![^\s(])([^\s(/][^\s(]*\.a)(?=\()/g)) seenArchives.add(m[1])
   const seenObjects = new Set()
   for (const m of map.matchAll(/([A-Za-z0-9_.+-]+\.o):/g)) {
     if (!m[1].includes('.a')) seenObjects.add(m[1])
