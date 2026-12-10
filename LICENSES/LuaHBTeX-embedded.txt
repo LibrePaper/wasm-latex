@@ -23,8 +23,10 @@ source headers are included in every corresponding-source archive. In particular
   core (`mp.w`, `psout.w`, `mpmath*.w`, `mpstrings.w`) is in the public domain.
 - decNumber: Copyright (c) IBM Corporation, 2000, 2009, under the ICU License,
   ICU 1.8.1 and later (see decNumber.txt).
-- PyAvl-derived AVL code (`avl.c`, `avl.h`, linked in libmputil.a): the files
-  carry no licence header and PyAvl's upstream licence is unverified.
+- PyAvl-derived AVL code (`avl.c`, `avl.h`, linked in libmputil.a): public
+  domain. The files carry no header; they come from PyAvl 1.12 by Richard
+  McGraw, whose README says "This package, pyavl, is donated to the public
+  domain."
 - libavl-derived code: Copyright 1998-2004 Free Software Foundation, Inc.,
   GNU GPL version 2 or later.
 
