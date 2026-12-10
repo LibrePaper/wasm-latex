@@ -100,7 +100,10 @@ var FORMAT_SEARCH_ORDER = {
     44: ['fonts/enc/'],                           // encodings
     47: ['fonts/opentype/'],
     48: ['tex/generic/config/', 'web2c/'],        // pdftex.cfg
-    51: ['tex/luatex/', 'tex/generic/', 'scripts/'], // .lua
+    // .lua: TeX Live's LUAINPUTS.lualatex, $TEXMF/scripts/{$progname,$engine,}/{lua,}//
+    // then $TEXMF/tex/{lualatex,latex,luatex,generic,}//. LaTeX's own Lua
+    // (ltluatex.lua, expl3.lua) lives under tex/latex/.
+    51: ['scripts/', 'tex/lualatex/', 'tex/latex/', 'tex/luatex/', 'tex/generic/'],
 };
 
 // --- Bundle-index resolution ---------------------------------------------------
