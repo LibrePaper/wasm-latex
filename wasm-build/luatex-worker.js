@@ -297,22 +297,40 @@ function jobNameForMain(mainFile) {
   return name.replace(/\.[^.]+$/, '')
 }
 
+// compilelatex runs with -synctex=1 (luatex-entry.c); read back the .synctex.gz
+// (or plain .synctex) it wrote beside the PDF and attach it to the reply as
+// "synctex", as xetex-worker.js does. Only the compile job has a jobName, so
+// this is a no-op for compileFormatRoutine. A missing file is not an error.
+function readSynctex(jobName) {
+  if (!jobName) return null
+  for (const ext of ['.synctex.gz', '.synctex']) {
+    try {
+      return FS.readFile(`${WORKROOT}/${jobName}${ext}`, { encoding: 'binary' })
+    } catch {}
+  }
+  return null
+}
+
 function postOutput(relPath, status, recorderJobName) {
   const inputFiles = recorderJobName ? readRecorderInputs(recorderJobName) : undefined
   try {
     const buf = FS.readFile(relPath, { encoding: 'binary' })
-    self.postMessage(
-      {
-        result: 'ok',
-        status: 0,
-        log: self.memlog,
-        pdf: buf.buffer,
-        cmd: 'compile',
-        inputFiles,
-        inputFilesComplete: recorderJobName ? inputFiles !== null : undefined,
-      },
-      [buf.buffer],
-    )
+    const synctex = readSynctex(recorderJobName)
+    const transfer = [buf.buffer]
+    const msg = {
+      result: 'ok',
+      status: 0,
+      log: self.memlog,
+      pdf: buf.buffer,
+      cmd: 'compile',
+      inputFiles,
+      inputFilesComplete: recorderJobName ? inputFiles !== null : undefined,
+    }
+    if (synctex) {
+      msg.synctex = synctex.buffer
+      transfer.push(synctex.buffer)
+    }
+    self.postMessage(msg, transfer)
   } catch {
     self.postMessage({
       result: 'failed',
