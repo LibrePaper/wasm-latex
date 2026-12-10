@@ -38,6 +38,13 @@
       "combinedTerms": "GPL-2.0-only",
       "combinedTermsReason": "Matches THIRD_PARTY_NOTICES.md's existing XeTeX entry: XeTeX permits GPL-2.0-or-later, but the linked Xpdf 4.06 copy is selected under GPL-2.0-only and the emscripten-ported FreeType this build links is dual FTL/GPL and also selected under GPL-2.0-only for this combined release (docs/THIRD_PARTY_NOTICES.md, \"Emscripten and ports\"). A v2-only component fixes the whole combined unit at GPL-2.0-only; the LGPL kpathsea/Graphite2/TECkit, MIT WTPDF adapter, ICU, HarfBuzz, libpng and zlib notices are retained but do not raise the combined floor."
     },
+    "luatex": {
+      "modules": [
+        "luatex"
+      ],
+      "combinedTerms": "GPL-3.0-only",
+      "combinedTermsReason": "LuaTeX core is GPL-2.0-or-later, but the build links MPlib, whose Lua binding lmplib.c and tfmin.w, svgout.w and pngout.w are LGPL-3.0-or-later (the MetaPost core mp.w, psout.w, mpmath*.w and mpstrings.w are public domain); LGPL-3.0 cannot be combined under GPL-2.0-only, so the combined LuaHBTeX release is GPL-3.0-only. The linked Xpdf 4.06 copy is offered under \"GPL v2 only, v3 only, or v2 or v3\" and is taken under GPL-3.0 for this engine. pdfTeX, XeTeX and the other engines stay GPL-2.0-only. The MIT WTPDF adapter, LGPL kpathsea/Graphite2/zziplib, Lua, decNumber (ICU License) and the other embedded-library notices are retained; the PyAvl-derived avl.c has no licence header and its upstream licence is unverified."
+    },
     "dvipdfm": {
       "modules": [
         "dvipdfm"
@@ -277,6 +284,156 @@
       ],
       "source": "texlive-source/texk/web2c/lib",
       "staticLinkObligation": "gpl-source"
+    },
+    {
+      "match": "libs/lua53/.libs/libtexlua53.a",
+      "component": "Lua",
+      "version": "5.3",
+      "license": "MIT",
+      "notices": [
+        "LICENSES/Lua-5.3.txt"
+      ],
+      "source": "texlive-source/libs/lua53",
+      "staticLinkObligation": "notice"
+    },
+    {
+      "match": "libs/zziplib/libzzip.a",
+      "component": "zziplib",
+      "relink": "RELINK.md",
+      "license": "LGPL-2.0-or-later OR MPL-1.1",
+      "notices": [
+        "LICENSES/zziplib.txt"
+      ],
+      "source": "texlive-source/libs/zziplib",
+      "staticLinkObligation": "lgpl-relink"
+    },
+    {
+      "match": "libluatex.a",
+      "component": "LuaTeX core",
+      "license": "GPL-2.0-or-later",
+      "notices": [
+        "LICENSES/GPL-2.0.txt",
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "source": "texlive-source/texk/web2c/luatexdir",
+      "staticLinkObligation": "gpl-source"
+    },
+    {
+      "match": "libluahbtexspecific.a",
+      "component": "LuaHBTeX-specific code (luatexdir)",
+      "license": "GPL-2.0-or-later",
+      "notices": [
+        "LICENSES/GPL-2.0.txt",
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "source": "texlive-source/texk/web2c/luatexdir",
+      "staticLinkObligation": "gpl-source"
+    },
+    {
+      "match": "libff.a",
+      "component": "FontForge-derived fontloader (George Williams)",
+      "license": "LicenseRef-FontForge-BSD",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "source": "texlive-source/texk/web2c/luatexdir/luafontloader",
+      "staticLinkObligation": "notice"
+    },
+    {
+      "match": "libunilib.a",
+      "component": "unilib (George Williams)",
+      "license": "LicenseRef-FontForge-BSD",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "source": "texlive-source/texk/web2c/luatexdir/unilib",
+      "staticLinkObligation": "notice"
+    },
+    {
+      "match": "libluamisc.a",
+      "component": "LuaFileSystem, LuaZip, Lua zlib binding, LPeg, Selene Unicode and luamd5",
+      "licenseChoice": "Mixed MIT and Lua 5.0 licence notices; the exact notices are indexed in LuaHBTeX-embedded.txt.",
+      "license": "MIT",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt",
+        "LICENSES/Lua-5.3.txt"
+      ],
+      "source": "texlive-source/texk/web2c/luatexdir",
+      "staticLinkObligation": "notice"
+    },
+    {
+      "match": "libluasocket.a",
+      "component": "LuaSocket",
+      "license": "MIT",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "source": "texlive-source/texk/web2c/luatexdir/luasocket",
+      "staticLinkObligation": "notice"
+    },
+    {
+      "match": "libluaffi.a",
+      "component": "luaffi",
+      "license": "MIT AND BSD",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "source": "texlive-source/texk/web2c/luatexdir/luaffi",
+      "staticLinkObligation": "notice"
+    },
+    {
+      "match": "libluaharfbuzz.a",
+      "component": "lua-harfbuzz",
+      "license": "MIT",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "source": "texlive-source/texk/web2c/luatexdir/luaharfbuzz",
+      "staticLinkObligation": "notice"
+    },
+    {
+      "match": "libluaharfbuzzsubset.a",
+      "component": "lua-harfbuzz (subset)",
+      "license": "MIT",
+      "notices": [
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "source": "texlive-source/texk/web2c/luatexdir/luaharfbuzz",
+      "staticLinkObligation": "notice"
+    },
+    {
+      "match": "libmplibcore.a",
+      "component": "MPlib",
+      "licenseChoice": "The MetaPost core (mp.w, psout.w, mpmath*.w, mpstrings.w) is public domain; tfmin.w, svgout.w and pngout.w are LGPL-3.0-or-later. Combined into the GPL-3.0-only LuaHBTeX release.",
+      "relink": "RELINK.md",
+      "license": "LGPL-3.0-or-later",
+      "notices": [
+        "LICENSES/LGPL-3.0.txt",
+        "LICENSES/GPL-3.0.txt"
+      ],
+      "source": "texlive-source/texk/web2c/mplibdir",
+      "staticLinkObligation": "lgpl-relink"
+    },
+    {
+      "match": "libmputil.a",
+      "component": "decNumber and PyAvl-derived AVL code",
+      "licenseChoice": "decNumber is IBM's, under the ICU License 1.8.1 and later. avl.c and avl.h derive from PyAvl and carry no licence header; PyAvl's upstream licence is unverified and still owed (docs/licensing.md).",
+      "license": "LicenseRef-decNumber-ICU AND LicenseRef-PyAvl-unverified",
+      "notices": [
+        "LICENSES/decNumber.txt"
+      ],
+      "source": "texlive-source/texk/web2c/mplibdir",
+      "staticLinkObligation": "notice"
+    },
+    {
+      "match": "libmd5.a",
+      "component": "Aladdin MD5 (texk/web2c/libmd5)",
+      "license": "Zlib",
+      "notices": [
+        "LICENSES/Aladdin-MD5.txt"
+      ],
+      "source": "texlive-source/texk/web2c/libmd5",
+      "staticLinkObligation": "notice"
     }
   ],
   "objectGroups": [
@@ -352,7 +509,7 @@
       "staticLinkObligation": "notice"
     },
     {
-      "match": "^(wasm-entry|kpse-hook|trace-hook|bibtex-entry|makeindex-entry|bibtex8-entry|xetex-entry|fontconfig-shim|icu-data-loader|dvipdfm-entry|dvipdfm-stubs)(_[0-9]+)?(\\.o)?$",
+      "match": "^(wasm-entry|kpse-hook|trace-hook|bibtex-entry|makeindex-entry|bibtex8-entry|xetex-entry|luatex-entry|fontconfig-shim|icu-data-loader|dvipdfm-entry|dvipdfm-stubs)(_[0-9]+)?(\\.o)?$",
       "component": "This repository's engine shims (wasm-build/*.c), seeded from WasmTex",
       "license": "MIT",
       "notices": [
@@ -391,6 +548,29 @@
       ],
       "source": "texlive-source/texk/dvipdfm-x",
       "staticLinkObligation": "gpl-source"
+    },
+    {
+      "match": "^luahbtex-luatex\\.o$",
+      "component": "LuaTeX core (texk/web2c/luatexdir)",
+      "license": "GPL-2.0-or-later",
+      "notices": [
+        "LICENSES/GPL-2.0.txt",
+        "LICENSES/LuaHBTeX-embedded.txt"
+      ],
+      "source": "texlive-source/texk/web2c/luatexdir",
+      "staticLinkObligation": "gpl-source"
+    },
+    {
+      "match": "^luahbtex-lmplib\\.o$",
+      "component": "MPlib Lua binding (lmplib.c)",
+      "license": "LGPL-3.0-or-later",
+      "notices": [
+        "LICENSES/LGPL-3.0.txt",
+        "LICENSES/GPL-3.0.txt"
+      ],
+      "source": "texlive-source/texk/web2c/luatexdir/lua",
+      "staticLinkObligation": "lgpl-relink",
+      "relink": "RELINK.md"
     }
   ]
 }

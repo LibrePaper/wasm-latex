@@ -10,6 +10,7 @@ repository's own MIT license is in [`LICENSE`](../LICENSE).
 | `Apache-2.0.txt` | Apache-2.0 components in the Emscripten sysroot (libc++, libc++abi, compiler-rt), used with the LLVM exception. |
 | `CC0-1.0.txt` | The pinned latexml-oxide source and its embedded LaTeXML resources. |
 | `BibTeX.txt` | BibTeX 0.99d and the separately identified WasmTex/Web2C port. |
+| `decNumber.txt` | IBM's decNumber notice (ICU License 1.8.1 and later) for the decNumber code in MPlib, linked into LuaHBTeX. |
 | `Emscripten-3.1.46.txt` | Emscripten-generated runtime code and Emscripten notices. |
 | `Emscripten-6.0.9.txt` | Emscripten 6.0.9-generated LaTeXML runtime code and notices. |
 | `FreeType.txt` | FreeType's alternative FreeType License text. The XeTeX release selects GPL-2.0-only instead because Xpdf fixes that combined unit at GPLv2. |
@@ -19,6 +20,7 @@ repository's own MIT license is in [`LICENSE`](../LICENSE).
 | `HarfBuzz.txt` | HarfBuzz's Old MIT notice. |
 | `ICU-68.2.txt` | ICU 68.2 code, data, and bundled third-party notices. |
 | `LGPL-2.0.txt` | LGPL-2.0 components such as zziplib when that option is used. |
+| `LGPL-3.0.txt` | LGPL version 3 text, copied byte-for-byte from the pinned TeX Live source. It covers MPlib's LGPL-3.0-or-later files in LuaHBTeX. |
 | `LGPL-2.1.txt` | LGPL-2.1 and LGPL-2.1-or-later components such as kpathsea. |
 | `libmarpa-COPYING.LESSER.txt` | The LGPL-3.0-or-later `marpa_tavl.c` notice in libmarpa 8.6.2. |
 | `libmarpa-COPYING.txt` | The libmarpa 8.6.2 MIT and LGPL notices. |
