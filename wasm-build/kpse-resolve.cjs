@@ -24,6 +24,9 @@ function retryExtensions(format) {
     if (format === 3) return [".tfm"];
     if (format === 33) return [".vf"];
     if (format === 7) return [".bst"];
+    // Lua modules: LuaTeX's kpse searcher asks for require("ltluatex") by its
+    // bare name, and kpathsea's lua format adds .lua (then .luc) itself.
+    if (format === 51) return [".lua", ".luc"];
     return [];
 }
 
