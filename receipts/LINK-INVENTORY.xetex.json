@@ -7,8 +7,8 @@
     {
       "name": "xetex",
       "wasm": {
-        "bytes": 3494332,
-        "sha256": "16cb1c24bfbbb58b6afef3dd9768bb1d93192a4e4fa27d43f6af1ba117bfeb2f"
+        "bytes": 3494343,
+        "sha256": "47c3825487d77bf2abf5ca00b55139218a2abe133884d7b9c8e33592ef973f87"
       },
       "archives": 21,
       "objects": 9
