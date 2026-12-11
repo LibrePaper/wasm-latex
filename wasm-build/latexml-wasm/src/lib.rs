@@ -174,14 +174,16 @@ fn convert(state: &mut State, source: String) {
         source_directory: Some(WORK_ROOT),
         site_directory: None,
         search_paths: &[],
-        nodefaultresources: false,
+        default_resources: true,
         css_files: &[],
         js_files: &[],
         noinvisibletimes: false,
         plane1: true,
+        unicodemath: false,
         hackplane1: false,
         mathtex: false,
         url_style: latexml_post::crossref::UrlStyle::File,
+        is_html: Some(true),
         navigationtoc: None,
         schemadocs: false,
         split: false,
@@ -193,6 +195,7 @@ fn convert(state: &mut State, source: String) {
         timestamp: None,
         icon: None,
         whatsout: latexml_post::extract::Whatsout::Document,
+        nocache: false,
     };
     let outcome = post::run_post_processing_logged(&xml, &post_options);
     let output = outcome.html.into_bytes();

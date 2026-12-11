@@ -95,7 +95,11 @@ export KPATHSEA_SKIP_TOOLCHAIN_CHECK=1
 
 cd "${ROOT}/wasm-build/latexml-wasm"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-${BUILD}/cargo-target}"
-export RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-sMODULARIZE=1 -C link-arg=-sEXPORT_NAME=LatexmlModule -C link-arg=-sFORCE_FILESYSTEM=1 -C link-arg=-sALLOW_MEMORY_GROWTH=1 -C link-arg=-sINITIAL_MEMORY=134217728 -C link-arg=-sSTACK_SIZE=67108864 -C link-arg=-sEXPORTED_RUNTIME_METHODS=FS,HEAPU8,UTF8ToString,stringToNewUTF8 -C link-arg=-Wl,--wrap=kpathsea_find_file -C link-arg=--js-library -C link-arg=/src/wasm-build/library-latexml.js"
+# latexml-oxide >= 0.8.0-rc1 declares DEFAULT_TOKEN_LIMIT = 20e9 as a usize, which
+# overflows wasm32's 32-bit usize and trips the deny-by-default overflowing_literals
+# lint. Allowing it truncates the constant to 2_820_130_816, still a finite token
+# backstop. Remove once https://github.com/dginev/latexml-oxide/issues/1326 is fixed.
+export RUSTFLAGS="${RUSTFLAGS:-} -A overflowing_literals -C link-arg=-sMODULARIZE=1 -C link-arg=-sEXPORT_NAME=LatexmlModule -C link-arg=-sFORCE_FILESYSTEM=1 -C link-arg=-sALLOW_MEMORY_GROWTH=1 -C link-arg=-sINITIAL_MEMORY=134217728 -C link-arg=-sSTACK_SIZE=67108864 -C link-arg=-sEXPORTED_RUNTIME_METHODS=FS,HEAPU8,UTF8ToString,stringToNewUTF8 -C link-arg=-Wl,--wrap=kpathsea_find_file -C link-arg=--js-library -C link-arg=/src/wasm-build/library-latexml.js"
 cargo rustc --release --locked --target wasm32-unknown-emscripten --bin latexml_wasm -- \
   -C link-arg=-sEXPORTED_FUNCTIONS=_main,_alloc,_dealloc,_add_file,_clear_files,_set_main,_compile,_output_ptr,_output_len,_diagnostics_ptr,_diagnostics_len,_sources_ptr,_sources_len,_status \
   -C "link-arg=-Wl,-Map=$DIST/latexml.map"
