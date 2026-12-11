@@ -7,14 +7,30 @@
     {
       "name": "xetex",
       "wasm": {
-        "bytes": 3494340,
-        "sha256": "fd052655366ba48686b2a1d270be3b0c64fec254dde654e32a6fdc6f52548a8d"
+        "bytes": 3494332,
+        "sha256": "16cb1c24bfbbb58b6afef3dd9768bb1d93192a4e4fa27d43f6af1ba117bfeb2f"
       },
-      "archives": 19,
+      "archives": 21,
       "objects": 9
     }
   ],
   "linked": [
+    {
+      "kind": "archive",
+      "component": "Aladdin MD5 (texk/web2c/libmd5)",
+      "version": null,
+      "license": "Zlib",
+      "licenseChoice": null,
+      "staticLinkObligation": "notice",
+      "source": "texlive-source/texk/web2c/libmd5",
+      "notices": [
+        "LICENSES/Aladdin-MD5.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libmd5.a"
+      ]
+    },
     {
       "kind": "archive",
       "component": "compiler-rt",
@@ -321,7 +337,7 @@
       ],
       "relink": null,
       "selectedAs": [
-        "/lib.a"
+        "lib/lib.a"
       ]
     },
     {
@@ -340,6 +356,23 @@
         "xetex-xetex0.o",
         "xetex-xetexextra.o",
         "xetex-xetexini.o"
+      ]
+    },
+    {
+      "kind": "archive",
+      "component": "XeTeX font and layout support (texk/web2c/xetexdir)",
+      "version": null,
+      "license": "GPL-2.0-or-later",
+      "licenseChoice": null,
+      "staticLinkObligation": "gpl-source",
+      "source": "texlive-source/texk/web2c/xetexdir",
+      "notices": [
+        "LICENSES/GPL-2.0.txt",
+        "LICENSES/XeTeX.txt"
+      ],
+      "relink": null,
+      "selectedAs": [
+        "libxetex.a"
       ]
     },
     {
@@ -378,6 +411,7 @@
   ],
   "requiredNotices": [
     "LICENSE",
+    "LICENSES/Aladdin-MD5.txt",
     "LICENSES/Apache-2.0.txt",
     "LICENSES/Emscripten-3.1.46.txt",
     "LICENSES/FreeType.txt",

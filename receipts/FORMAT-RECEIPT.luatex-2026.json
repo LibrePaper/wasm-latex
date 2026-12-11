@@ -2,8 +2,8 @@
   "procedure": "node tools/build-format.mjs",
   "engine": "luatex",
   "texmf": [
-    "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist",
-    "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texmf-var"
+    "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist",
+    "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texmf-var"
   ],
   "sourceDateEpoch": 1772323200,
   "format": {
@@ -15,518 +15,518 @@
     {
       "format": 3,
       "name": "cmex10.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmex10.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmex10.tfm",
       "bytes": 992,
       "sha256": "0890bccea1dd4d27f001ac30e86c63af35bc803e0557c35aafb1903c8d208e92"
     },
     {
       "format": 3,
       "name": "cmmi10.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm",
       "bytes": 1528,
       "sha256": "e442c5487f84df70218ff37f775c87060856f5b6e04c011b6cadbbadfcf46645"
     },
     {
       "format": 3,
       "name": "cmmi5.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmmi5.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmmi5.tfm",
       "bytes": 1508,
       "sha256": "8839e40838381a0a3c976bdd5becf72afd60bde5a965c3d9b985c3479c6cf75e"
     },
     {
       "format": 3,
       "name": "cmmi7.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmmi7.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmmi7.tfm",
       "bytes": 1528,
       "sha256": "ce55681703aae565f17286d800ea9780223132589bdbaeda1751b869aba26a38"
     },
     {
       "format": 3,
       "name": "cmr10.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmr10.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmr10.tfm",
       "bytes": 1296,
       "sha256": "87f2d8981927644cbecaf3d639e96e348ea4e7be49d8804468bd8ba9ff3f5244"
     },
     {
       "format": 3,
       "name": "cmr5.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmr5.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmr5.tfm",
       "bytes": 1220,
       "sha256": "581be818f67bd11a1792d05e129abe3ea30c5cbdfce3bed8da7c5fb50f5ba95b"
     },
     {
       "format": 3,
       "name": "cmr7.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmr7.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmr7.tfm",
       "bytes": 1300,
       "sha256": "28f9f4d237bdae4babef4a59d90f17686a09d6f9df0b2c3c23b2ba15f20eee82"
     },
     {
       "format": 3,
       "name": "cmsy10.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm",
       "bytes": 1124,
       "sha256": "0ca13d421ac7133271aed7c935099ecf3d1d08ac9e15f81acb34a16564ab8a46"
     },
     {
       "format": 3,
       "name": "cmsy5.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmsy5.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmsy5.tfm",
       "bytes": 1112,
       "sha256": "6b7dc18cba9ca8996d7b146f1ed78d9227577b26248083310fec227692198ca5"
     },
     {
       "format": 3,
       "name": "cmsy7.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmsy7.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/cm/cmsy7.tfm",
       "bytes": 1120,
       "sha256": "4f59bbf683e947c807158641621982dc83f55fec042fea7963d8ce9f9da98256"
     },
     {
       "format": 3,
       "name": "lcircle10.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/latex-fonts/lcircle10.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/latex-fonts/lcircle10.tfm",
       "bytes": 820,
       "sha256": "f5aaff47e226ff644ae94765b8d6012e0ffb6d62956993acac2f2dd4ad589929"
     },
     {
       "format": 3,
       "name": "lcirclew10.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/latex-fonts/lcirclew10.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/latex-fonts/lcirclew10.tfm",
       "bytes": 820,
       "sha256": "7906e4c5d770db4002740cba4d8194281b06d6fe7edd9d9949b60a291b753646"
     },
     {
       "format": 3,
       "name": "line10.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/latex-fonts/line10.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/latex-fonts/line10.tfm",
       "bytes": 748,
       "sha256": "250200d9efa885fecff118d72e5239adacd0783ccb00c4fb96fa677708ce5217"
     },
     {
       "format": 3,
       "name": "linew10.tfm",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/latex-fonts/linew10.tfm",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/fonts/tfm/public/latex-fonts/linew10.tfm",
       "bytes": 748,
       "sha256": "925de632e8afb641692c58bf6c464fb1aa79782212523532590dd6b91b78c40f"
     },
     {
       "format": 26,
       "name": "atbegshi.sty",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/atbegshi/atbegshi.sty",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/atbegshi/atbegshi.sty",
       "bytes": 24708,
       "sha256": "a73003b4bb2dc8a814533ddbd31600e6626827799c2a465d03ef42e7a33fa71b"
     },
     {
       "format": 26,
       "name": "hyphen.cfg",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/babel/hyphen.cfg",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/babel/hyphen.cfg",
       "bytes": 6443,
       "sha256": "0d9fb6f76b78b80a13c8b07e07be419c9a4b04fc0c2f140119145e42e2014b00"
     },
     {
       "format": 26,
       "name": "luababel.def",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/babel/luababel.def",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/babel/luababel.def",
       "bytes": 74972,
       "sha256": "8c5cdfc51c4499a348813e4af376bba1caa0bb08a423f52362ee4ee8ebb6ad4e"
     },
     {
       "format": 26,
       "name": "language.dat",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/config/language.dat",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/config/language.dat",
       "bytes": 6881,
       "sha256": "16f004f6c0683b502062b971af12b248643c83c8fb7aa44d6a2d5be5fb81c414"
     },
     {
       "format": 26,
       "name": "hyphen.tex",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/hyphen/hyphen.tex",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/hyphen/hyphen.tex",
       "bytes": 27860,
       "sha256": "2c18acdc04c1a066aeb1759905e7ca449f0616c314b5ed6aebe55b9d4a89b8d4"
     },
     {
       "format": 26,
       "name": "null.tex",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/knuth-lib/null.tex",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/knuth-lib/null.tex",
       "bytes": 212,
       "sha256": "f97bbac8e7e0f3ff0cd1b9ac9cb42894ffe58464c6e05d0f566455a94d15d6f0"
     },
     {
       "format": 26,
       "name": "luatexconfig.tex",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/tex-ini-files/luatexconfig.tex",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/tex-ini-files/luatexconfig.tex",
       "bytes": 2036,
       "sha256": "e455906a91a8a0409b851d37969d05f008950f7b060844f87f78b60019eada6e"
     },
     {
       "format": 26,
       "name": "pdftexconfig.tex",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/tex-ini-files/pdftexconfig.tex",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/tex-ini-files/pdftexconfig.tex",
       "bytes": 549,
       "sha256": "87102cd6fa7307afb808406b50201758809fd0b0b98d4fcd01ccfd540812336f"
     },
     {
       "format": 26,
       "name": "CaseFolding.txt",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/CaseFolding.txt",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/CaseFolding.txt",
       "bytes": 87539,
       "sha256": "ff8d8fefbf123574205085d6714c36149eb946d717a0c585c27f0f4ef58c4183"
     },
     {
       "format": 26,
       "name": "GraphemeBreakProperty.txt",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/GraphemeBreakProperty.txt",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/GraphemeBreakProperty.txt",
       "bytes": 99377,
       "sha256": "d6b51d1d2ae5c33b451b7ed994b48f1f4dc62b2272a5831e7fd418514a6bae89"
     },
     {
       "format": 26,
       "name": "load-unicode-data.tex",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/load-unicode-data.tex",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/load-unicode-data.tex",
       "bytes": 7058,
       "sha256": "969253440216c03b19a75075cd6f0805c1f63db9225feb0c807708c4919c5a10"
     },
     {
       "format": 26,
       "name": "load-unicode-data.tex",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/load-unicode-data.tex",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/load-unicode-data.tex",
       "bytes": 7058,
       "sha256": "969253440216c03b19a75075cd6f0805c1f63db9225feb0c807708c4919c5a10"
     },
     {
       "format": 26,
       "name": "SpecialCasing.txt",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/SpecialCasing.txt",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/SpecialCasing.txt",
       "bytes": 17049,
       "sha256": "efc25faf19de21b92c1194c111c932e03d2a5eaf18194e33f1156e96de4c9588"
     },
     {
       "format": 26,
       "name": "UnicodeData.txt",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/UnicodeData.txt",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/UnicodeData.txt",
       "bytes": 2198209,
       "sha256": "2e1efc1dcb59c575eedf5ccae60f95229f706ee6d031835247d843c11d96470c"
     },
     {
       "format": 26,
       "name": "WordBreakProperty.txt",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/WordBreakProperty.txt",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/generic/unicode-data/WordBreakProperty.txt",
       "bytes": 114445,
       "sha256": "72274cac1e6b919507db35655c3e175aa27274668a1ece95c28d2069f2ad9852"
     },
     {
       "format": 26,
       "name": "atveryend.sty",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/atveryend/atveryend.sty",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/atveryend/atveryend.sty",
       "bytes": 1695,
       "sha256": "2e84f857c2b0aa670d1d11588b14740bfed4a9f3dd816997e5da3372874e9eaa"
     },
     {
       "format": 26,
       "name": "atbegshi-ltx.sty",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/atbegshi-ltx.sty",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/atbegshi-ltx.sty",
       "bytes": 2963,
       "sha256": "27c4c97014158dbab3e6c5ddbdae9953ead40da7158e83a6d9aff571a6391577"
     },
     {
       "format": 26,
       "name": "atveryend-ltx.sty",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/atveryend-ltx.sty",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/atveryend-ltx.sty",
       "bytes": 2378,
       "sha256": "848443ae8cd053c59629e5869d39edad1957ffa6ebc7901b4d3cccb3b7f7de6a"
     },
     {
       "format": 26,
       "name": "fontmath.cfg",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/fontmath.cfg",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/fontmath.cfg",
       "bytes": 1978,
       "sha256": "453562f623cd0bbf738f0811e3432f02aff2d39ef1fb3d2d979bdf356fe1ba25"
     },
     {
       "format": 26,
       "name": "fontmath.ltx",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/fontmath.ltx",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/fontmath.ltx",
       "bytes": 24944,
       "sha256": "9fd31d60ad1ecf79be9a44693eaba6c20bf1a780e41efbe9ace8bc0417c3737a"
     },
     {
       "format": 26,
       "name": "fonttext.cfg",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/fonttext.cfg",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/fonttext.cfg",
       "bytes": 1978,
       "sha256": "06a5278ca8b02a4b1660011a2745060ef53045f2224c8e006ab7ef5b291d9c39"
     },
     {
       "format": 26,
       "name": "fonttext.ltx",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/fonttext.ltx",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/fonttext.ltx",
       "bytes": 3317,
       "sha256": "d0eae62e8fb5164f93c14cfe61b09545d59e56317bf37d23ac7952c07b802d91"
     },
     {
       "format": 26,
       "name": "latex.ltx",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/latex.ltx",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/latex.ltx",
       "bytes": 765547,
       "sha256": "95c2ef02c2d92aa29e4a77a5e5a7d9f25b5589143d1e879fb80ffa0b20be1e6d"
     },
     {
       "format": 51,
       "name": "ltluatex.lua",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ltluatex.lua",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ltluatex.lua",
       "bytes": 24595,
       "sha256": "198f940a84f322b81d04bfcaa458977330cd34f0ae2efbf0eafeef76a8453027"
     },
     {
       "format": 26,
       "name": "omlcmm.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/omlcmm.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/omlcmm.fd",
       "bytes": 2332,
       "sha256": "e0681a94d7d050054e80fb9f2d488e8c8cd05bcddda8a24abd85e48f6462ac11"
     },
     {
       "format": 26,
       "name": "omlenc.def",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/omlenc.def",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/omlenc.def",
       "bytes": 1947,
       "sha256": "9fbe93cc1bd098b73a2b9baeb18fcda1daeb05629b86150e29974a6b02b3253b"
     },
     {
       "format": 26,
       "name": "omscmsy.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/omscmsy.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/omscmsy.fd",
       "bytes": 2262,
       "sha256": "29486e41444fffb963d8454a220aa80b507d2e798867aea7a4e50c7d40810293"
     },
     {
       "format": 26,
       "name": "omsenc.def",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/omsenc.def",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/omsenc.def",
       "bytes": 2739,
       "sha256": "bc16b36cf9589d086d67d8dfe68779e4ee2e3e38cc198e6e9f8855d4356850e7"
     },
     {
       "format": 26,
       "name": "omxcmex.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/omxcmex.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/omxcmex.fd",
       "bytes": 2040,
       "sha256": "4794f162c9f328ae01a85d632da18bf5149f915958f677bbc5ff8c6a298d8331"
     },
     {
       "format": 26,
       "name": "ot1cmr.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ot1cmr.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ot1cmr.fd",
       "bytes": 3705,
       "sha256": "c0519dd4765bbd696713d4825cb13bc7e96a96fdc9ee2079501cba00e232b0ec"
     },
     {
       "format": 26,
       "name": "ot1cmss.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ot1cmss.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ot1cmss.fd",
       "bytes": 3152,
       "sha256": "496718763c3728117d19be4ea5a28f60cbe3e36bf59c101411774923c6655fa9"
     },
     {
       "format": 26,
       "name": "ot1cmtt.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ot1cmtt.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ot1cmtt.fd",
       "bytes": 2909,
       "sha256": "614deabbbd3914169a17c9b0ad8d0885fef679db0d7ffe0ebb0ff2d30798cca4"
     },
     {
       "format": 26,
       "name": "ot1enc.def",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ot1enc.def",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ot1enc.def",
       "bytes": 4781,
       "sha256": "aae56e6438e717dfea948a3d92210fa1feac4c4e8e54ff8dcbf4bd863977879e"
     },
     {
       "format": 26,
       "name": "preload.cfg",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/preload.cfg",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/preload.cfg",
       "bytes": 1977,
       "sha256": "6d041ac05f2357153f291a90b725ab674fa9d721408ec10e6113261bbbdbe121"
     },
     {
       "format": 26,
       "name": "preload.ltx",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/preload.ltx",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/preload.ltx",
       "bytes": 2024,
       "sha256": "1f54b83e5ce511e375ac04399e8e4a5a79c897813ad47f25d317060de62cb96d"
     },
     {
       "format": 26,
       "name": "t1cmr.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/t1cmr.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/t1cmr.fd",
       "bytes": 2569,
       "sha256": "7e50fbc42f64da3194e17dafefa2f7f7166fd4fed1c44eedfc2e1a5357e7e612"
     },
     {
       "format": 26,
       "name": "t1cmss.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/t1cmss.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/t1cmss.fd",
       "bytes": 2641,
       "sha256": "7baf2a0df1f3e7ff3f286c117a0f2b5519494f681b25dc536adf5f7336196fd6"
     },
     {
       "format": 26,
       "name": "t1cmtt.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/t1cmtt.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/t1cmtt.fd",
       "bytes": 2443,
       "sha256": "e673449acc838b508ec83ad8ac213c70beaeeb0374daa4226ec28cebd79f7516"
     },
     {
       "format": 26,
       "name": "t1enc.def",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/t1enc.def",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/t1enc.def",
       "bytes": 11012,
       "sha256": "423d5dfaa6283806e22229e6885fa39d3c77d264671ad4f51083004f6c4c4d0a"
     },
     {
       "format": 26,
       "name": "texsys.cfg",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/texsys.cfg",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/texsys.cfg",
       "bytes": 8067,
       "sha256": "a0986d94c81fd7ce2251695a1affc58060055ccc9430483e64a73f4aa5e53306"
     },
     {
       "format": 26,
       "name": "ts1cmr.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ts1cmr.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ts1cmr.fd",
       "bytes": 2466,
       "sha256": "7e7a1d251a9bcbeadce179e7731710d8ebe308f5dd24dff7d16fcd6a6c67da42"
     },
     {
       "format": 26,
       "name": "ts1cmss.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ts1cmss.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ts1cmss.fd",
       "bytes": 2411,
       "sha256": "ff0bf4aa034205784dafc6cec30a7a26e67f40d6035786f918f6b14cfccb63b8"
     },
     {
       "format": 26,
       "name": "ts1cmtt.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ts1cmtt.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ts1cmtt.fd",
       "bytes": 2324,
       "sha256": "217325a82a349031f36d75342e8e02431dc94a770cee1b347a7e2324019cbd55"
     },
     {
       "format": 26,
       "name": "ts1enc.def",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ts1enc.def",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ts1enc.def",
       "bytes": 8090,
       "sha256": "4f69a99eeffa5ac70ec245672756e47870b88b7be9cd1a48bc575bdbc2acef16"
     },
     {
       "format": 26,
       "name": "tuenc.def",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/tuenc.def",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/tuenc.def",
       "bytes": 26445,
       "sha256": "470ba3737d3deafac8bf8913e761cde6ec759d692b40fd2ee4f6e58bd31d561c"
     },
     {
       "format": 26,
       "name": "tulmr.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/tulmr.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/tulmr.fd",
       "bytes": 4822,
       "sha256": "7f86ed8bedebca3b4721a0d4b57d6bf39469f78bc75a361c2fc6f3bc122b65c2"
     },
     {
       "format": 26,
       "name": "tulmss.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/tulmss.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/tulmss.fd",
       "bytes": 3663,
       "sha256": "e5e22c19d6d85370b8755312f04764c0d0a5c1d78738329279ccb7c34b47f6fc"
     },
     {
       "format": 26,
       "name": "tulmtt.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/tulmtt.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/tulmtt.fd",
       "bytes": 4574,
       "sha256": "fc3681909c2958ecdb12c968028b771dc3205c2be14ca6c60199af82da00f651"
     },
     {
       "format": 26,
       "name": "ucmr.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ucmr.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/base/ucmr.fd",
       "bytes": 3680,
       "sha256": "db0bcaa76c20a89d8a47df51532cad944b48d57137c4676d1ebfbfc234957cb0"
     },
     {
       "format": 26,
       "name": "latex2e-first-aid-for-external-files.ltx",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/firstaid/latex2e-first-aid-for-external-files.ltx",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/firstaid/latex2e-first-aid-for-external-files.ltx",
       "bytes": 14202,
       "sha256": "84d1931f542c8cb97196f0ae7a0eaa4799684ad6c57d6a6bf3878f8053e85c2e"
     },
     {
       "format": 26,
       "name": "expl3-code.tex",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/l3kernel/expl3-code.tex",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/l3kernel/expl3-code.tex",
       "bytes": 1358682,
       "sha256": "6e10e25b7e9a4b4f1736992a4915d6d716d9cdc40e5f12d4da0b355f9dc4339f"
     },
     {
       "format": 26,
       "name": "expl3.ltx",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/l3kernel/expl3.ltx",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/l3kernel/expl3.ltx",
       "bytes": 5632,
       "sha256": "ea885c3e350b03bf79b6a556a496ee342a68784ce4c0127f5f89444b82967186"
     },
     {
       "format": 51,
       "name": "expl3.lua",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/l3kernel/expl3.lua",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/l3kernel/expl3.lua",
       "bytes": 20671,
       "sha256": "236915d5c91d3bb2d3b5129e9971591a56b137e671ba34b6b753d22c8604e932"
     },
     {
       "format": 26,
       "name": "ts1lmr.fd",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/lm/ts1lmr.fd",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/lm/ts1lmr.fd",
       "bytes": 1914,
       "sha256": "ecda20924242346d91d241e19c89a9a36c7423dc76b1c94e4a3d4d8b51d235d7"
     },
     {
       "format": 26,
       "name": "lualatex.ini",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/tex-ini-files/lualatex.ini",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/latex/tex-ini-files/lualatex.ini",
       "bytes": 667,
       "sha256": "7da6bdc9d9411937b1ca738b394a1bea5ab26af39482fb46fc1490bfffc1e8bb"
     },
     {
       "format": 51,
       "name": "lua-uni-data-parser.lua",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-data-parser.lua",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-data-parser.lua",
       "bytes": 5679,
       "sha256": "dec61dfae915c869bab145a93f3609969f89d29c281e970e3f0d3ae4d25384f7"
     },
     {
       "format": 51,
       "name": "lua-uni-data-preload.lua",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-data-preload.lua",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-data-preload.lua",
       "bytes": 2637,
       "sha256": "92364dd26649e1230354a647b5c34f860630ddfa08d1d3cdcb59300eec6116c6"
     },
     {
       "format": 51,
       "name": "lua-uni-data.lua",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-data.lua",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-data.lua",
       "bytes": 714,
       "sha256": "b5d3c24ae0df73967e505c5e8dd61e36f1b947e1139091086a8c87d50ef0721c"
     },
     {
       "format": 51,
       "name": "lua-uni-parse.lua",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-parse.lua",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-parse.lua",
       "bytes": 2308,
       "sha256": "2fab16ae6bdfef52b77b5d640f9a7debc075f5c97d251c9dccc24f8974f1db1b"
     },
     {
       "format": 51,
       "name": "lua-uni-stage-tables.lua",
-      "path": "/home/vincent/repos/librepaper/wasm-latex-luatex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-stage-tables.lua",
+      "path": "/home/vincent/repos/librepaper/wasm-latex/vendor/texlive-2026/texlive-20260301-texmf/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-stage-tables.lua",
       "bytes": 9371,
       "sha256": "fec274b96e20bf8300b955f34638d99119bb9a829520c978ef9c8afc24e98725"
     }
