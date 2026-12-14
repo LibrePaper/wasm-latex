@@ -182,6 +182,53 @@ function makeModule() {
   return module
 }
 
+// takeSnapshot and restoreSnapshot are top-level functions of the worker
+// script, so the vm context exposes them as globals, like kpse_find_file_impl.
+function checkSparseSnapshot(context) {
+  const { takeSnapshot, restoreSnapshot } = context
+  const PAGE = 65536
+  const heap = new Uint8Array(4 * PAGE)
+  heap[5] = 1 // page 0: non-zero
+  heap[2 * PAGE + 100] = 9 // page 2: non-zero; pages 1 and 3 stay zero
+  const expected = heap.slice()
+
+  const snapshot = takeSnapshot(heap)
+  assert.equal(snapshot.length, 4 * PAGE)
+  assert.deepEqual([...snapshot.pages.keys()], [0, 2], 'zero pages are not stored')
+  assert.ok(snapshot.pages.get(0) instanceof Uint8Array)
+  assert.equal(snapshot.pages.get(0).length, PAGE)
+  heap[5] = 42
+  assert.equal(snapshot.pages.get(0)[5], 1, 'a stored page is a copy, not a view of the heap')
+  heap[5] = 1
+
+  // Round trip after dirtying every page, zero and non-zero alike.
+  heap.fill(0xff)
+  restoreSnapshot(heap, snapshot)
+  assert.deepEqual(heap, expected, 'restore reproduces the snapshot exactly')
+
+  // A zero page that stays zero is never written: no set or fill touches it.
+  const writes = []
+  const spied = new Uint8Array(heap.buffer)
+  const realSet = spied.set.bind(spied)
+  const realFill = spied.fill.bind(spied)
+  spied.set = (source, offset) => { writes.push({ kind: 'set', start: offset }); return realSet(source, offset) }
+  spied.fill = (value, start, end) => { writes.push({ kind: 'fill', start }); return realFill(value, start, end) }
+  restoreSnapshot(spied, snapshot)
+  assert.equal(Buffer.compare(Buffer.from(spied.buffer), Buffer.from(expected.buffer)), 0)
+  const zeroPageWrites = writes.filter(({ start }) => start === PAGE || start === 3 * PAGE)
+  assert.deepEqual(zeroPageWrites, [], 'untouched zero pages are not written')
+  assert.deepEqual(writes.map(({ kind, start }) => `${kind}@${start / PAGE}`), ['set@0', 'set@2'],
+    'only stored pages are written when the heap is otherwise unchanged')
+
+  // A zero page that was dirtied is zeroed again with a fill; clean zero pages are still skipped.
+  writes.length = 0
+  spied[PAGE + 7] = 5
+  restoreSnapshot(spied, snapshot)
+  assert.deepEqual(writes.map(({ kind, start }) => `${kind}@${start / PAGE}`), ['set@0', 'fill@1', 'set@2'],
+    'a dirtied zero page is filled, and clean zero pages are skipped')
+  assert.equal(Buffer.compare(Buffer.from(spied.buffer), Buffer.from(expected.buffer)), 0)
+}
+
 async function main() {
   const module = makeModule()
   const messages = []
@@ -377,6 +424,7 @@ async function main() {
   messages.shift()
   assert.equal(module.fullCompiles, fullBefore + 4)
   assert.equal(module.warmCalls.length, callsBefore + 2)
+  checkSparseSnapshot(context)
   console.log('latexml-worker: startup, bundle protocol, resolver arena, resource inlining, I/O, and flush checked')
 }
 

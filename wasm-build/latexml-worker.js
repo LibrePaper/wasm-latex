@@ -258,14 +258,14 @@ function compile(source, name) {
 // ---- Warm preamble -------------------------------------------------------
 //
 // The engine digests a preamble once (`_warm`); the worker then copies the
-// module's whole linear memory. Every Rust heap object, thread_local and the
-// stashed digest live there, so writing the copy back before each body
-// (`_compile_body`) restores the post-preamble state exactly. Wasm has no
-// fork(); this is the equivalent of latexml-oxide's LSP fork-per-body.
+// module's linear memory, skipping all-zero pages. Every Rust heap object,
+// thread_local and the stashed digest live there, so writing the copy back
+// before each body (`_compile_body`) restores the post-preamble state. Wasm has
+// no fork(); this is the equivalent of latexml-oxide's LSP fork-per-body.
 //
 // MEMFS is JS-side and is not restored: project files are written before the
 // warm-up and any change to them forces a new warm-up.
-let warmState = null; // { preamble, name, files, snapshot, stack }
+let warmState = null; // { preamble, name, files, snapshot: { pages, length }, stack }
 
 // Validity is decided by content at compile time, not by events: the app
 // issues flushcache, writefile for every file (the main file holds a different
@@ -304,10 +304,46 @@ function dropWarm() {
   warmState = null;
 }
 
+// The snapshot is sparse: wasm memory is mostly zero after a preamble, and
+// writing a zero page back makes it resident. Only pages with a non-zero byte
+// are copied. Emscripten memory is a whole number of 64 KiB pages.
+const PAGE = 65536;
+
+// True when every byte in [start, end) is zero. Reads only, so a zero page
+// stays non-resident. `words` is a Uint32Array over the same bytes.
+function isZeroRange(words, start, end) {
+  for (let i = start >>> 2, stop = end >>> 2; i < stop; i++) {
+    if (words[i] !== 0) return false;
+  }
+  return true;
+}
+
+function takeSnapshot(heap) {
+  const length = heap.byteLength;
+  const words = new Uint32Array(heap.buffer, heap.byteOffset, Math.floor(length / 4));
+  const pages = new Map();
+  for (let start = 0, index = 0; start < length; start += PAGE, index++) {
+    const end = Math.min(start + PAGE, length);
+    if (!isZeroRange(words, start, end)) pages.set(index, heap.slice(start, end));
+  }
+  return { pages, length };
+}
+
+function restoreSnapshot(heap, snapshot) {
+  const words = new Uint32Array(heap.buffer, heap.byteOffset, Math.floor(heap.byteLength / 4));
+  for (let start = 0, index = 0; start < snapshot.length; start += PAGE, index++) {
+    const end = Math.min(start + PAGE, snapshot.length);
+    const copy = snapshot.pages.get(index);
+    if (copy) heap.set(copy, start);
+    // A page that is zero now and was zero at snapshot time is left alone.
+    else if (!isZeroRange(words, start, end)) heap.fill(0, start, end);
+  }
+}
+
 // A restore invalidates every JS-held pointer into wasm memory. They are
 // forgotten, not freed: the freed state is already what the snapshot holds.
 function restoreWarm() {
-  moduleInstance.HEAPU8.set(warmState.snapshot);
+  restoreSnapshot(moduleInstance.HEAPU8, warmState.snapshot);
   if (warmState.stack !== null) moduleInstance.stackRestore(warmState.stack);
   resolverStringPointer = 0;
   resolverStringCapacity = 0;
@@ -360,7 +396,7 @@ function warmUp(preamble, name) {
     files: nonMainFiles(),
     stack: typeof moduleInstance.stackSave === "function" && typeof moduleInstance.stackRestore === "function"
       ? moduleInstance.stackSave() : null,
-    snapshot: moduleInstance.HEAPU8.slice(),
+    snapshot: takeSnapshot(moduleInstance.HEAPU8),
   };
   runtimeLog.push(`warmed preamble in ${Math.round(performance.now() - started)} ms`);
   return true;
