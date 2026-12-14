@@ -208,6 +208,32 @@ function projectSourcePath(entry) {
   return entry.startsWith(`${WORK_ROOT}/`) ? entry.slice(WORK_ROOT.length + 1) : null;
 }
 
+// Builds the reply from the module's output buffers after _compile or
+// _compile_body. `status` is read by the caller so it can inspect it first.
+function readReply(status) {
+  const outPtr = moduleInstance._output_ptr();
+  const outLen = moduleInstance._output_len();
+  const diagnosticPtr = moduleInstance._diagnostics_ptr();
+  const diagnosticLen = moduleInstance._diagnostics_len();
+  const sourcesText = typeof moduleInstance._sources_ptr === "function"
+    ? readText(moduleInstance._sources_ptr(), moduleInstance._sources_len())
+    : "";
+  const sources = sourcesText ? sourcesText.split("\n").map(projectSourcePath) : [];
+  let html = readText(outPtr, outLen);
+  const log = [readText(diagnosticPtr, diagnosticLen), ...runtimeLog].filter(Boolean).join("\n");
+  html = inlineResources(html);
+  const ok = (status === 0 || status === 1) && Boolean(html);
+  return {
+    result: ok ? "ok" : "failed",
+    cmd: "compile",
+    status,
+    html: html || null,
+    log,
+    sources,
+    diagnostics: log ? [{ severity: status === 0 ? "info" : status === 1 ? "warning" : "error", message: log }] : [],
+  };
+}
+
 function compile(source, name) {
   runtimeLog = [];
   const sourceBytes = new TextEncoder().encode(source);
@@ -218,28 +244,7 @@ function compile(source, name) {
   moduleInstance.HEAPU8.set(nameBytes, namePtr);
   try {
     moduleInstance._compile(sourcePtr, sourceBytes.length, namePtr, nameBytes.length);
-    const outPtr = moduleInstance._output_ptr();
-    const outLen = moduleInstance._output_len();
-    const status = moduleInstance._status();
-    const diagnosticPtr = moduleInstance._diagnostics_ptr();
-    const diagnosticLen = moduleInstance._diagnostics_len();
-    const sourcesText = typeof moduleInstance._sources_ptr === "function"
-      ? readText(moduleInstance._sources_ptr(), moduleInstance._sources_len())
-      : "";
-    const sources = sourcesText ? sourcesText.split("\n").map(projectSourcePath) : [];
-    let html = readText(outPtr, outLen);
-    const log = [readText(diagnosticPtr, diagnosticLen), ...runtimeLog].filter(Boolean).join("\n");
-    html = inlineResources(html);
-    const ok = (status === 0 || status === 1) && Boolean(html);
-    return {
-      result: ok ? "ok" : "failed",
-      cmd: "compile",
-      status,
-      html: html || null,
-      log,
-      sources,
-      diagnostics: log ? [{ severity: status === 0 ? "info" : status === 1 ? "warning" : "error", message: log }] : [],
-    };
+    return readReply(moduleInstance._status());
   } finally {
     moduleInstance._dealloc(sourcePtr, sourceBytes.length);
     moduleInstance._dealloc(namePtr, nameBytes.length);
@@ -248,6 +253,172 @@ function compile(source, name) {
     // keeps repeated editor compiles from retaining resolver memory.
     releaseResolverString();
   }
+}
+
+// ---- Warm preamble -------------------------------------------------------
+//
+// The engine digests a preamble once (`_warm`); the worker then copies the
+// module's whole linear memory. Every Rust heap object, thread_local and the
+// stashed digest live there, so writing the copy back before each body
+// (`_compile_body`) restores the post-preamble state exactly. Wasm has no
+// fork(); this is the equivalent of latexml-oxide's LSP fork-per-body.
+//
+// MEMFS is JS-side and is not restored: project files are written before the
+// warm-up and any change to them forces a new warm-up.
+let warmState = null; // { preamble, name, files, snapshot, stack }
+
+// Validity is decided by content at compile time, not by events: the app
+// issues flushcache, writefile for every file (the main file holds a different
+// fragment each time) and setmainfile before every compile, so event counters
+// would never allow a hit. The warm state is valid while the main-file name,
+// the preamble and every non-main project file (key set and bytes) match the
+// warm-up. Restoring is then safe even after flushcache and writefile: the
+// restore reverts only the Rust file map, which equals the current content for
+// every file except the main one, and the main source is passed directly to
+// _compile_body. MEMFS (/work) is JS-side, was rewritten by writefile, and is
+// not part of linear memory, so a restore does not touch it.
+function sameBytes(a, b) {
+  if (a === b) return true;
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+
+function nonMainFiles() {
+  const files = new Map(projectFiles);
+  files.delete(mainFile);
+  return files;
+}
+
+function warmFilesCurrent() {
+  const current = nonMainFiles();
+  if (current.size !== warmState.files.size) return false;
+  for (const [path, bytes] of current) {
+    const warmed = warmState.files.get(path);
+    if (!warmed || !sameBytes(warmed, bytes)) return false;
+  }
+  return true;
+}
+
+function dropWarm() {
+  warmState = null;
+}
+
+// A restore invalidates every JS-held pointer into wasm memory. They are
+// forgotten, not freed: the freed state is already what the snapshot holds.
+function restoreWarm() {
+  moduleInstance.HEAPU8.set(warmState.snapshot);
+  if (warmState.stack !== null) moduleInstance.stackRestore(warmState.stack);
+  resolverStringPointer = 0;
+  resolverStringCapacity = 0;
+}
+
+// Mirrors latexml-oxide's find_begin_document: the first \begin{document}
+// that is not inside a %-comment. Returns the preamble length or -1.
+function findBeginDocument(text) {
+  const spans = [];
+  for (let i = 0; i < text.length;) {
+    const ch = text[i];
+    if (ch === "\\") i += 2;
+    else if (ch === "%") {
+      let end = text.indexOf("\n", i);
+      if (end < 0) end = text.length;
+      spans.push([i, end]);
+      i = end + 1;
+    } else i++;
+  }
+  const regex = /\\begin\s*\{\s*document\s*\}/g;
+  let match;
+  while ((match = regex.exec(text))) {
+    if (!spans.some(([start, end]) => start < match.index && match.index < end)) {
+      return match.index + match[0].length;
+    }
+  }
+  return -1;
+}
+
+function warmUp(preamble, name) {
+  runtimeLog = [];
+  const started = performance.now();
+  const sourceBytes = new TextEncoder().encode(preamble);
+  const nameBytes = new TextEncoder().encode(name);
+  const sourcePtr = moduleInstance._alloc(sourceBytes.length);
+  const namePtr = moduleInstance._alloc(nameBytes.length);
+  moduleInstance.HEAPU8.set(sourceBytes, sourcePtr);
+  moduleInstance.HEAPU8.set(nameBytes, namePtr);
+  try {
+    moduleInstance._warm(sourcePtr, sourceBytes.length, namePtr, nameBytes.length);
+  } finally {
+    moduleInstance._dealloc(sourcePtr, sourceBytes.length);
+    moduleInstance._dealloc(namePtr, nameBytes.length);
+    releaseResolverString();
+  }
+  if (moduleInstance._status() !== 0) return false;
+  warmState = {
+    preamble,
+    name,
+    files: nonMainFiles(),
+    stack: typeof moduleInstance.stackSave === "function" && typeof moduleInstance.stackRestore === "function"
+      ? moduleInstance.stackSave() : null,
+    snapshot: moduleInstance.HEAPU8.slice(),
+  };
+  runtimeLog.push(`warmed preamble in ${Math.round(performance.now() - started)} ms`);
+  return true;
+}
+
+function compileBody(body, offsetLines) {
+  const bodyBytes = new TextEncoder().encode(body);
+  const bodyPtr = moduleInstance._alloc(bodyBytes.length);
+  moduleInstance.HEAPU8.set(bodyBytes, bodyPtr);
+  try {
+    moduleInstance._compile_body(bodyPtr, bodyBytes.length, offsetLines);
+    return moduleInstance._status();
+  } finally {
+    moduleInstance._dealloc(bodyPtr, bodyBytes.length);
+    releaseResolverString();
+  }
+}
+
+// Returns a reply, or null when the caller must do a normal compile.
+function compileWarm(source, name) {
+  if (typeof moduleInstance._warm !== "function" || typeof moduleInstance._compile_body !== "function") return null;
+  // A cache hit runs no warm-up, so start this compile's log empty here: the
+  // previous compile's lines (its "warmed preamble" note) must not carry over.
+  runtimeLog = [];
+  const end = findBeginDocument(source);
+  if (end < 0) {
+    dropWarm();
+    return null;
+  }
+  const preamble = source.slice(0, end);
+  const body = source.slice(end);
+  const offsetLines = (preamble.match(/\n/g) || []).length;
+  const stale = !warmState || warmState.preamble !== preamble || warmState.name !== name ||
+    !warmFilesCurrent();
+  if (stale) {
+    dropWarm();
+    if (!warmUp(preamble, name)) return null;
+  } else {
+    restoreWarm();
+  }
+  const log = runtimeLog.slice();
+  runtimeLog = [];
+  let status;
+  try {
+    status = compileBody(body, offsetLines);
+  } catch (error) {
+    dropWarm();
+    throw error;
+  }
+  if (status === 3) {
+    // "not warm" or an engine failure: restore a clean heap, drop the warm
+    // state and let a normal compile report the real outcome.
+    restoreWarm();
+    dropWarm();
+    return null;
+  }
+  runtimeLog = [...log, ...runtimeLog];
+  return readReply(status);
 }
 
 function writeFile(path, body) {
@@ -380,7 +551,11 @@ self.onmessage = function ({ data }) {
       self.postMessage({ result: "ok", cmd: "flushcache" });
     } else if (cmd === "compilelatex") {
       const source = data.source || new TextDecoder().decode(projectFiles.get(mainFile) || new Uint8Array());
-      self.postMessage(compile(source, mainFile));
+      // A normal compile never restores a snapshot: the Rust file map lives in
+      // linear memory, so a restore would revert files written since. The warm
+      // state is dropped instead; the next warm compile re-warms.
+      const warmReply = data.warm ? compileWarm(source, mainFile) : (dropWarm(), null);
+      self.postMessage(warmReply || compile(source, mainFile));
     } else if (cmd === "grace") {
       self.close();
     }

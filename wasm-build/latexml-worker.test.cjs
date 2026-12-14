@@ -141,6 +141,7 @@ function makeModule() {
   module._clear_files = () => module.files.clear()
   module._set_main = (pointer, length) => { module.main = read(pointer, length) }
   module._compile = (sourcePointer, sourceLength, namePointer, nameLength) => {
+    module.statusValue = 1
     assert.equal(read(namePointer, nameLength), module.main)
     assert.equal(read(sourcePointer, sourceLength), new TextDecoder().decode(module.files.get(module.main)))
     module.FS.writeFile('/output/processed.png', Uint8Array.of(3, 4, 5))
@@ -150,7 +151,28 @@ function makeModule() {
     module.diagnostics = diagnostics
     module.sources = write('/work/main.tex\n/texmf/foo.sty')
   }
-  module._status = () => 1
+  module.warmCalls = []
+  module.bodyCalls = []
+  module.statusValue = 1
+  module.stackPointer = 4096
+  module.stackSave = () => module.stackPointer
+  module.stackRestore = (value) => { module.stackPointer = value }
+  module._warm = (sourcePointer, sourceLength, namePointer, nameLength) => {
+    module.warmCalls.push(read(sourcePointer, sourceLength))
+    module.warmed = true
+    module.HEAPU8[100] = 7 // engine state that the snapshot must preserve
+    module.statusValue = module.failWarm ? 3 : 0
+  }
+  module._compile_body = (sourcePointer, sourceLength, offsetLines) => {
+    module.bodyCalls.push({ body: read(sourcePointer, sourceLength), offsetLines, state: module.HEAPU8[100] })
+    module.HEAPU8[100] = 99 // a body dirties the heap
+    module.stackPointer += 64
+    module.output = write('<html><body>body</body></html>')
+    module.diagnostics = write('')
+    module.sources = write('/work/main.tex')
+    module.statusValue = module.failBody ? 3 : 1
+  }
+  module._status = () => module.statusValue
   module._output_ptr = () => module.output.pointer
   module._output_len = () => module.output.length
   module._diagnostics_ptr = () => module.diagnostics.pointer
@@ -287,6 +309,74 @@ async function main() {
   assert.equal(module.FS.analyzePath('/output/processed.png').exists, false)
   assert.equal(module.files.size, 0)
   assert.equal(self.closed, undefined)
+  // Warm preamble: reuse, re-warm and fallback.
+  self.onmessage({ data: { cmd: 'flushcache' } })
+  messages.length = 0
+  module._compile = () => { module.fullCompiles = (module.fullCompiles || 0) + 1; module.statusValue = 1; module.output = { pointer: 0, length: 0 } }
+  const send = (src) => { self.onmessage({ data: { cmd: 'compilelatex', warm: true, source: src } }); return messages.shift() }
+  const doc = '\\documentclass{article}\n% \\begin{document}\n\\begin{document}'
+  let reply = send(`${doc}\nHello\n\\end{document}`)
+  assert.equal(reply.result, 'ok')
+  assert.match(reply.html, /body/)
+  assert.match(reply.log, /warmed preamble in \d+ ms/)
+  assert.equal(module.warmCalls.length, 1)
+  assert.equal(module.warmCalls[0], doc, 'the preamble stops at the first un-commented begin{document}')
+  assert.equal(module.bodyCalls[0].offsetLines, 2)
+  assert.equal(module.bodyCalls[0].body, '\nHello\n\\end{document}')
+  reply = send(`${doc}\nWorld\n\\end{document}`)
+  assert.equal(module.warmCalls.length, 1, 'same preamble reuses the snapshot')
+  assert.equal(module.bodyCalls[1].state, 7, 'the heap is restored before each body')
+  assert.equal(module.stackPointer, 4096 + 64, 'the stack pointer is restored')
+  const book = `${doc.replace('article', 'book')}\nx`
+  send(book)
+  assert.equal(module.warmCalls.length, 2, 'a preamble change re-warms')
+  // The app's per-compile sequence: flushcache, writefile of every file (the
+  // main file differs each time), setmainfile, compilelatex.
+  const appCycle = (mainSrc, extra) => {
+    self.onmessage({ data: { cmd: 'flushcache' } })
+    messages.shift()
+    for (const [name, src] of [['main.tex', mainSrc], ...extra]) {
+      self.onmessage({ data: { cmd: 'writefile', url: name, src } })
+      messages.shift()
+    }
+    self.onmessage({ data: { cmd: 'setmainfile', url: 'main.tex' } })
+    return send(book)
+  }
+  appCycle('frag one', [['a.tex', 'one']])
+  assert.equal(module.warmCalls.length, 3, 'a new non-main file re-warms')
+  appCycle('frag two', [['a.tex', 'one']])
+  assert.equal(module.warmCalls.length, 3, 'a changed main file alone does not re-warm')
+  appCycle('frag three', [['a.tex', 'one']])
+  assert.equal(module.warmCalls.length, 3, 'repeated cycles keep the snapshot')
+  appCycle('frag three', [['a.tex', 'two']])
+  assert.equal(module.warmCalls.length, 4, 'a changed non-main file re-warms')
+  appCycle('frag three', [])
+  assert.equal(module.warmCalls.length, 5, 'a removed non-main file re-warms')
+  self.onmessage({ data: { cmd: 'setmainfile', url: 'other.tex' } })
+  send(book)
+  assert.equal(module.warmCalls.length, 6, 'a different main-file name re-warms')
+  self.onmessage({ data: { cmd: 'setmainfile', url: 'main.tex' } })
+  // No begin{document}: a normal compile, and the warm state is dropped.
+  const fullBefore = module.fullCompiles || 0
+  send('\\documentclass{article}')
+  assert.equal(module.fullCompiles, fullBefore + 1)
+  // Fallback: body failure restores and compiles normally.
+  module.failBody = true
+  const callsBefore = module.warmCalls.length
+  send(`${doc}\nbad`)
+  assert.equal(module.fullCompiles, fullBefore + 2, 'a failed body falls back to a full compile')
+  module.failBody = false
+  // Fallback: warm failure.
+  module.failWarm = true
+  send(`${doc.replace('article', 'report')}\nbad`)
+  assert.equal(module.fullCompiles, fullBefore + 3, 'a failed warm-up falls back to a full compile')
+  assert.equal(module.warmCalls.length, callsBefore + 2)
+  module.failWarm = false
+  // Without warm: unchanged behaviour.
+  self.onmessage({ data: { cmd: 'compilelatex', source: `${doc}\nplain` } })
+  messages.shift()
+  assert.equal(module.fullCompiles, fullBefore + 4)
+  assert.equal(module.warmCalls.length, callsBefore + 2)
   console.log('latexml-worker: startup, bundle protocol, resolver arena, resource inlining, I/O, and flush checked')
 }
 
