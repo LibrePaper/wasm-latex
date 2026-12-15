@@ -152,7 +152,7 @@ XeTeX runs with `-synctex=1` and the worker returns the `.synctex(.gz)` bytes on
 
 ### LuaTeX
 
-`make engines` builds the LuaHBTeX engine with `wasm-build/build-luatex-fromsource.sh` (`Dockerfile.luatex`, TeX Live 2026 source). `make format` dumps `luatex.fmt` with `--engine luatex`, which needs the `luaotfload-names.lua` font database from `make luanames` (`tools/luaotfload-names.mjs`). The LuaTeX formats ship as `luatex.fmt` and `luatex.fmt.gz`.
+`make engines` rebuilds only the steps whose inputs changed (stamps in `wasm-build/dist/.stamps`); each step has its own target (`engine-main`, `engine-makeindex`, `engine-bibtex8`, `engine-xetex`, `engine-luatex`, `icu-data`, `engine-latexml`). `make engines-force` rebuilds all of them, and `make engines-mark` stamps an existing dist as built without building. It builds the LuaHBTeX engine with `wasm-build/build-luatex-fromsource.sh` (`Dockerfile.luatex`, TeX Live 2026 source). `make format` dumps `luatex.fmt` with `--engine luatex`, which needs the `luaotfload-names.lua` font database from `make luanames` (`tools/luaotfload-names.mjs`). The LuaTeX formats ship as `luatex.fmt` and `luatex.fmt.gz`.
 
 ## SHA-256 module
 
