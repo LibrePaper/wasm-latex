@@ -1,14 +1,14 @@
 {
   "biberSource": {
     "name": "BIBER-SOURCE.tar.gz",
-    "sha256": "d99814d167ff521b4bb7caecc279e63f457ba48682e7c900350952576b4561ca",
-    "bytes": 96751586
+    "sha256": "f03ec26d592e1cd526d5a9b6e190ca7e401232b12cc2742879075f2579c96d54",
+    "bytes": 96763881
   },
   "schemaVersion": 1,
-  "archive": "librepaper-wasm-latex-6df99f76b89c-source.tar.xz",
-  "bytes": 255593024,
-  "sha256": "5b3bc15308154e12d11e1718d1e2314e5b67f1db1358e3fdd12e2903b79ef85d",
-  "repositoryCommit": "6df99f76b89cce76f4cfd5789737851445af9522",
+  "archive": "librepaper-wasm-latex-9a27f79223de-source.tar.xz",
+  "bytes": 255258928,
+  "sha256": "8093049a3185f89d6074ef473ac9abf1fee03e0da26849148807e9899f224f26",
+  "repositoryCommit": "9a27f79223de37711e6438f2dcb4919abec68f79",
   "dirty": false,
   "uncommittedBuildPaths": [],
   "texliveSourceCommit": "fb6158926661cb7a7246b3a94a0cb170a9624d5a",
@@ -46,22 +46,22 @@
     {
       "name": "biber.build.json",
       "bytes": 14697,
-      "sha256": "3c00fe7f4ea312b6f2c54e359a78cf88b01244813dfb92416ec7a1a6b4712075"
+      "sha256": "d357666f6233a31a016105ba585c2ec53a0b4dd1aad1b3fe8e164a465a61ff9d"
     },
     {
       "name": "biber.data",
       "bytes": 18260739,
-      "sha256": "1469f661c95281bc8c48ea74df5fea9be54b95dad3143d2bcbf33d83532ed1ce"
+      "sha256": "33dc825d00a31f8bdee584202518ed5d3973b74723aafc10c20b1d8b3d3da519"
     },
     {
       "name": "biber.js",
       "bytes": 959317,
-      "sha256": "be32be32dacad564f07ea70b4d0150b0e3fc13054c3e51928f55bc2d797a8123"
+      "sha256": "41b1654cf557f8a320b4611f9022ca94aa0bc11ec4f32c653dfba1d15bcad404"
     },
     {
       "name": "biber.wasm",
       "bytes": 9632938,
-      "sha256": "85643fd541722fee219420ed953cea55519aabe77071056e4b9d819c69104fcc"
+      "sha256": "f63d14b5d1f838cb2274140d9114ea9985f029aa17e6b98c706e10e568a850c7"
     },
     {
       "name": "biber.worker.js",
@@ -131,7 +131,7 @@
     {
       "name": "latexml.build.json",
       "bytes": 44976,
-      "sha256": "791cd5492204aec9809991bcd7f5b47c95001adfd6e72aa3e0465298cde05e06"
+      "sha256": "7a0bef64a85cfb41d187d83cfbf0d55cc3f4d05c730d5f5d1622f1c7d3d822ae"
     },
     {
       "name": "latexml.css",
@@ -140,18 +140,18 @@
     },
     {
       "name": "latexml.js",
-      "bytes": 81136,
-      "sha256": "9d37165f2857e94693310141ca35e4ba18bf39a2d567ec574764ccd5acdcc53a"
+      "bytes": 81572,
+      "sha256": "b718cfbc7bfffd9b929ddf42c88245c56a4e9afa1debfcae7f8a9dbc4ea57421"
     },
     {
       "name": "latexml.wasm",
-      "bytes": 30118242,
-      "sha256": "03208d122d1bbabd62ab8e27b68c8d3b591a40188c99df7a312c9ca65bdce445"
+      "bytes": 30122233,
+      "sha256": "41362054bf38687fd06bda26d9b491310962299c4775dd15d30ca2b9e778fe8b"
     },
     {
       "name": "latexml.worker.js",
-      "bytes": 15668,
-      "sha256": "da12d58b152d9a6d3fb4c8d7c46501700199f05e484b50e5df6c4282f791d97d"
+      "bytes": 23670,
+      "sha256": "dfa736e2cae14b84500f9903cefccb36d0cff800ddc08c049d8e9e014726ffcc"
     },
     {
       "name": "ltx-amsart.css",
@@ -291,12 +291,12 @@
     {
       "name": "xetex.js",
       "bytes": 106967,
-      "sha256": "2a93fcb3f921c6d54da068fa4f6ef4594f7976efc9ef8bc27cc1edca6954dba2"
+      "sha256": "35d862da8485870b38da9e8a08b85dc1ce2a406a9a1cba89c0655d3e8d14fbf4"
     },
     {
       "name": "xetex.wasm",
-      "bytes": 3494343,
-      "sha256": "47c3825487d77bf2abf5ca00b55139218a2abe133884d7b9c8e33592ef973f87"
+      "bytes": 3494333,
+      "sha256": "e1b80dd5cb8d53f155ca09075f8a3fe81cff85b772774919956485f51ba0d4d3"
     },
     {
       "name": "xetex.worker.js",
