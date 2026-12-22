@@ -266,3 +266,16 @@ node wasm-build/latexml-worker.test.cjs
 ```
 
 See [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) and the receipt in a staged release for the complete redistribution terms.
+
+### LaTeXML for the Visual editor
+
+LibrePaper's HTML preview and Visual editor run a second build of LaTeXML, from `wasm-build/latexml-visual/`. It is the engine above on a [fork of latexml-oxide](https://github.com/vincentarelbundock/latexml-oxide) that also reports which source range each piece of the page's text came from, so the source can be edited through the page. `oxide.ref` pins the fork and the commit of this repository the patch was written for.
+
+It has its own small release, `latexml-YYYY.MM.DD`, apart from the engines and the TeX Live bundles, which it loads from the ordinary mirror:
+
+```sh
+make latexml-visual                                  # Docker, about 15 minutes, into dist/latexml-visual
+make release-latexml-visual TAG=latexml-2026.12.22
+```
+
+Then pin it from LibrePaper with `node tools/assets/pins.mjs update release --repo wasm-latex --tag latexml-2026.12.22`. These releases do not go through `make check`: there is no link inventory for this build. The patched sources are attached as `latexml-source.tar.xz`.

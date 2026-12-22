@@ -276,6 +276,24 @@ release-tagged:  # the chain itself, with TAG fixed once so it cannot drift mid-
 	echo "  make mirror        # staged manifest $$HASH"; \
 	echo "  then from ../librepaper: tools/assets/mirror publish, and pin it (docs/dev/asset-mirrors.md)"
 
+# LaTeXML with source ranges is released on its own, apart from the engines and
+# the TeX Live bundles: see "LaTeXML for the Visual editor" in docs/build.md.
+.PHONY: latexml-visual release-latexml-visual
+LATEXML_VISUAL := dist/latexml-visual
+latexml-visual:  ## Build LaTeXML for LibrePaper's HTML preview and Visual editor (Docker, about 15 minutes)
+	work=$$(mktemp -d) && bash wasm-build/latexml-visual/build.sh "$$work/build" && \
+		node wasm-build/latexml-visual/package.mjs "$$work/build/dist" $(LATEXML_VISUAL) && \
+		tar --sort=name --owner=0 --group=0 --numeric-owner -cJf $(LATEXML_VISUAL)/latexml-source.tar.xz \
+			-C "$$work/build" src latexml-oxide latexml-provenance
+
+release-latexml-visual:  ## Publish dist/latexml-visual (needs TAG=latexml-YYYY.MM.DD, after make latexml-visual)
+	@case "$(TAG)" in latexml-20[0-9][0-9].[01][0-9].[0-3][0-9]*) ;; *) echo "usage: make release-latexml-visual TAG=latexml-YYYY.MM.DD"; exit 2;; esac
+	@git diff --quiet HEAD || { echo "commit before releasing"; exit 1; }
+	cd $(LATEXML_VISUAL) && sha256sum -c SHA256SUMS
+	gh release create "$(TAG)" --repo LibrePaper/wasm-latex --title "$(TAG)" --latest=false \
+		--notes "LaTeXML for LibrePaper's HTML preview and Visual editor, built from $$(git rev-parse --short HEAD) (wasm-build/latexml-visual). The engines and TeX Live bundles are separate engines-* releases. latexml-source.tar.xz holds the patched sources. Licences and notices are in latexml-glue.json." \
+		$(addprefix $(LATEXML_VISUAL)/,latexml.wasm latexml-glue.json SHA256SUMS latexml-source.tar.xz)
+
 clean-staged:  ## Remove the staged directory
 	rm -rf $(STAGED)
 
