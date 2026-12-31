@@ -1,14 +1,14 @@
 {
   "biberSource": {
     "name": "BIBER-SOURCE.tar.gz",
-    "sha256": "f03ec26d592e1cd526d5a9b6e190ca7e401232b12cc2742879075f2579c96d54",
-    "bytes": 96763881
+    "sha256": "7b561c0e18df85875f96d75766796a8033fb51170fd430dd2a39a633f035b251",
+    "bytes": 96760790
   },
   "schemaVersion": 1,
-  "archive": "librepaper-wasm-latex-9a27f79223de-source.tar.xz",
-  "bytes": 255258928,
-  "sha256": "8093049a3185f89d6074ef473ac9abf1fee03e0da26849148807e9899f224f26",
-  "repositoryCommit": "9a27f79223de37711e6438f2dcb4919abec68f79",
+  "archive": "librepaper-wasm-latex-69683bbd0eb7-source.tar.xz",
+  "bytes": 255198216,
+  "sha256": "b258351b9981a316ddee31a22c9b945f74d393972595b78550e645c48b4bae84",
+  "repositoryCommit": "69683bbd0eb7bb050bec25f870b2b7a9f661f6a0",
   "dirty": false,
   "uncommittedBuildPaths": [],
   "texliveSourceCommit": "fb6158926661cb7a7246b3a94a0cb170a9624d5a",
@@ -46,22 +46,22 @@
     {
       "name": "biber.build.json",
       "bytes": 14697,
-      "sha256": "d357666f6233a31a016105ba585c2ec53a0b4dd1aad1b3fe8e164a465a61ff9d"
+      "sha256": "eab38fb02ea5197fe656c484d332b4c340bb055509c89cdedcfc382d0e417e32"
     },
     {
       "name": "biber.data",
       "bytes": 18260739,
-      "sha256": "33dc825d00a31f8bdee584202518ed5d3973b74723aafc10c20b1d8b3d3da519"
+      "sha256": "eaad31a3089f7e515b50a4f4d46120462a603c44bb1b175ab921d535eb668deb"
     },
     {
       "name": "biber.js",
       "bytes": 959317,
-      "sha256": "41b1654cf557f8a320b4611f9022ca94aa0bc11ec4f32c653dfba1d15bcad404"
+      "sha256": "0eacd5c077913a9b2a49e69e960409fa87fd340663b55780ebc0a1830cfd6b29"
     },
     {
       "name": "biber.wasm",
-      "bytes": 9632938,
-      "sha256": "f63d14b5d1f838cb2274140d9114ea9985f029aa17e6b98c706e10e568a850c7"
+      "bytes": 9633680,
+      "sha256": "28a2f2c546b702e979e0c63253da313644c8cd0c6d3f85ec57ff2d3f85b9224a"
     },
     {
       "name": "biber.worker.js",

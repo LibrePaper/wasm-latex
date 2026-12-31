@@ -7,8 +7,8 @@
     {
       "name": "biber",
       "wasm": {
-        "bytes": 9632938,
-        "sha256": "f63d14b5d1f838cb2274140d9114ea9985f029aa17e6b98c706e10e568a850c7"
+        "bytes": 9633680,
+        "sha256": "28a2f2c546b702e979e0c63253da313644c8cd0c6d3f85ec57ff2d3f85b9224a"
       },
       "archives": 64,
       "objects": 1
