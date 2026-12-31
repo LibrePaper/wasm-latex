@@ -5,6 +5,7 @@
 !wasm-build/
 !wasm-build/Dockerfile.biber
 !wasm-build/build-biber.sh
+!wasm-build/biber-libxml-utf8.patch
 !wasm-build/biber-smoke.cjs
 !wasm-build/export-biber.sh
 !wasm-build/biber-worker.js

@@ -1,0 +1,14 @@
+XML::LibXML's Makefile.PL defines HAVE_UTF8, but this recipe compiles the XS
+without running it. Without the define every string read from XML lacks Perl's
+UTF-8 flag, so Biber's TeX escape table decodes {\"u} to mojibake.
+--- a/biber/build_biber.sh
++++ b/biber/build_biber.sh
+@@ -114,7 +114,7 @@
+                               "$DEPS_PREFIX/sombok/lib/libsombok.a" sombok_
+                 ;;
+             libxml2)
+-                MODVER=$ver bash "$ROOT/build_xs.sh" "$dir" "$mod" "-I$DEPS_PREFIX/libxml2/include/libxml2"
++                MODVER=$ver bash "$ROOT/build_xs.sh" "$dir" "$mod" "-I$DEPS_PREFIX/libxml2/include/libxml2" -DHAVE_UTF8
+                 merge_archive "$PERL_WASM_LIB/auto/XML/LibXML/LibXML.a" \
+                               "$DEPS_PREFIX/libxml2/lib/libxml2.a" xml2_
+                 ;;

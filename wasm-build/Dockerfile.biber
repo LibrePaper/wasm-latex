@@ -8,6 +8,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     biber git patch ca-certificates && rm -rf /var/lib/apt/lists/*
 
 COPY third-party/texlyre-biber /src/texlyre-biber
+# The vendored snapshot stays unmodified; our build fix is applied to the copy.
+COPY wasm-build/biber-libxml-utf8.patch /src/biber-libxml-utf8.patch
+RUN patch -d /src/texlyre-biber -p1 < /src/biber-libxml-utf8.patch
 COPY wasm-build/biber-smoke.cjs /src/biber-smoke.cjs
 COPY wasm-build/build-biber.sh /src/build-biber.sh
 COPY wasm-build/export-biber.sh /src/export-biber.sh
